@@ -19,7 +19,7 @@
         "mobile_image": "shopify://shop_images/ChatGPT_Gorseli_25_Kas_2026_14_05_28.png",
         "image_alt": "Colourful design objects arranged on a sunlit table",
         "button_label": "SHOP NOW",
-        "button_link": "",
+        "button_link": "shopify://collections/all-product-collection",
         "button_motion": false,
         "secondary_label": "",
         "secondary_link": "shopify://collections",
