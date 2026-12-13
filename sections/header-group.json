@@ -132,7 +132,7 @@
         "localization_position": "right",
         "localization_row": "top",
         "section_width": "full-width",
-        "section_height": "standard",
+        "section_height": "compact",
         "enable_sticky_header": "always",
         "divider_width": 0,
         "divider_size": "page-width",
