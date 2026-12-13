@@ -899,6 +899,7 @@
     },
     "divider_TdexTA": {
       "type": "divider",
+      "disabled": true,
       "name": "t:names.divider_section",
       "settings": {
         "background_color": "",
@@ -1406,6 +1407,7 @@
     },
     "divider_zppmqJ": {
       "type": "divider",
+      "disabled": true,
       "name": "t:names.divider_section",
       "settings": {
         "background_color": "",
