@@ -264,7 +264,7 @@
         "hover_growth": 20,
         "mobile_open_height": 340,
         "eyebrow": "",
-        "heading": "Meet The Objects",
+        "heading": "Meet the objects",
         "full_width": true,
         "row_height": 500,
         "background": "{{ settings.color_palette.background }}",
