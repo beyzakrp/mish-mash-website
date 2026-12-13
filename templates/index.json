@@ -2840,7 +2840,7 @@
       "settings": {
         "media_position": "right",
         "media_width": "medium",
-        "media_height": "60svh",
+        "media_height": "auto",
         "section_width": "full-width",
         "extend_media": true,
         "background_color": "",
