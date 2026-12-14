@@ -40,6 +40,28 @@
           {%- if block.settings.caption != blank -%}<figcaption class="mm-ed__label">{{ block.settings.caption | escape }}</figcaption>{%- endif -%}
         </figure>
 
+      {%- when 'image_pair' -%}
+        <div class="mm-ed__pair mm-ed__pair--{{ block.settings.split }}{% if block.settings.mobile_layout == 'side' %} mm-ed__pair--m-side{% endif %}" style="--mm-ed-ratio: {{ block.settings.ratio }}; --mm-ed-pair-gap: {{ block.settings.gap }}px;" {{ block.shopify_attributes }}>
+          {%- for n in (1..2) -%}
+            {%- liquid
+              assign key = 'image_' | append: n
+              assign cap_key = 'caption_' | append: n
+              assign pair_img = block.settings[key]
+              assign pair_cap = block.settings[cap_key]
+            -%}
+            <figure class="mm-ed__pair-item">
+              <div class="mm-ed__pair-media">
+                {%- if pair_img != blank -%}
+                  {{ pair_img | image_url: width: 1600 | image_tag: widths: '400,600,900,1200,1600', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'lazy', alt: pair_img.alt | default: '' }}
+                {%- else -%}
+                  <img src="{{ 'mm-reference-story.webp' | asset_url }}" alt="" loading="lazy" width="1200" height="1500">
+                {%- endif -%}
+              </div>
+              {%- if pair_cap != blank -%}<figcaption class="mm-ed__label">{{ pair_cap | escape }}</figcaption>{%- endif -%}
+            </figure>
+          {%- endfor -%}
+        </div>
+
       {%- when 'text' -%}
         <div class="mm-ed__row" {{ block.shopify_attributes }}>
           <p class="mm-ed__label">{{ block.settings.label | escape }}</p>
@@ -167,6 +189,20 @@
   .mm-ed__item{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0}
   .mm-ed__stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
   .mm-ed__stat-value{font-size:32px}
+}
+/* image pair */
+.mm-ed__pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--mm-ed-pair-gap,16px);padding-bottom:var(--mm-ed-row)}
+.mm-ed__pair--wide-left{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.mm-ed__pair--wide-right{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.mm-ed__pair-item{display:grid;grid-template-rows:1fr auto;gap:12px}
+.mm-ed__pair-media{position:relative;aspect-ratio:var(--mm-ed-ratio,1 / 1);overflow:hidden}
+.mm-ed__pair-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.mm-ed__pair--wide-left .mm-ed__pair-item:first-child .mm-ed__pair-media,.mm-ed__pair--wide-right .mm-ed__pair-item:last-child .mm-ed__pair-media{aspect-ratio:auto;height:100%}
+@media(max-width:749px){
+  .mm-ed__pair:not(.mm-ed__pair--m-side){grid-template-columns:1fr}
+  .mm-ed__pair:not(.mm-ed__pair--m-side) .mm-ed__pair-media{aspect-ratio:var(--mm-ed-ratio,1 / 1)!important;height:auto!important}
+  .mm-ed__pair--m-side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .mm-ed__pair--m-side .mm-ed__pair-media{aspect-ratio:var(--mm-ed-ratio,1 / 1)!important;height:auto!important}
 }
 /* heading font */
 .mm-ed--df-theme .mm-ed__display,.mm-ed--hf-theme .mm-ed__heading{font-family:var(--font-heading--family,'MM Cocogoose','MM Proxima Nova',Arial,sans-serif);font-weight:var(--font-heading--weight,400);font-synthesis:none}
@@ -376,6 +412,50 @@
           ]
         },
         { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    },
+    {
+      "type": "image_pair",
+      "name": "Two images",
+      "settings": [
+        { "type": "image_picker", "id": "image_1", "label": "First image" },
+        { "type": "text", "id": "caption_1", "label": "First caption" },
+        { "type": "image_picker", "id": "image_2", "label": "Second image" },
+        { "type": "text", "id": "caption_2", "label": "Second caption" },
+        {
+          "type": "select",
+          "id": "split",
+          "label": "Widths on desktop",
+          "default": "equal",
+          "options": [
+            { "value": "equal", "label": "Equal" },
+            { "value": "wide-left", "label": "Wide left" },
+            { "value": "wide-right", "label": "Wide right" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "ratio",
+          "label": "Shape",
+          "default": "1 / 1",
+          "options": [
+            { "value": "3 / 4", "label": "Tall" },
+            { "value": "4 / 5", "label": "Portrait" },
+            { "value": "1 / 1", "label": "Square" },
+            { "value": "4 / 3", "label": "Landscape" }
+          ]
+        },
+        { "type": "range", "id": "gap", "label": "Space between", "min": 0, "max": 48, "step": 4, "unit": "px", "default": 16 },
+        {
+          "type": "select",
+          "id": "mobile_layout",
+          "label": "On mobile",
+          "default": "stack",
+          "options": [
+            { "value": "stack", "label": "One under the other" },
+            { "value": "side", "label": "Side by side" }
+          ]
+        }
       ]
     },
     {

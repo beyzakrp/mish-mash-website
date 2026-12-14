@@ -94,6 +94,8 @@
             "mm_menu_symbol_map": "Vase:showoff, Lamp:helper, Clock:player, Candle:trickster, Candelabra:trickster, Magnet Frame:player",
             "type_case_primary_link": "uppercase",
             "menu_style": "text",
+            "mm_shop_enable": true,
+            "mm_shop_menu_item": "Products",
             "mm_mega_image_1": "shopify://shop_images/roki-leif-mirela-q1-11.webp",
             "mm_mega_image_1_title": "Clock",
             "mm_mega_image_1_link": "shopify://collections/clock",

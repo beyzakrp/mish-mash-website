@@ -1,0 +1,95 @@
+{%- doc -%}
+  Renders the "Shop panel" mega menu: a link list on the left and image cards on the right.
+
+  @param {object} parent_link - The top-level menu link whose child links are shown.
+  @param {object} menu_settings - The header menu block settings (mm_shop_*).
+{%- enddoc -%}
+{%- liquid
+  assign s = menu_settings
+  assign max_cards = s.mm_shop_cards | default: 4
+  assign all_url = routes.all_products_collection_url
+-%}
+<div
+  class="mm-shop"
+  style="--mm-shop-cards: {{ max_cards }}; --mm-shop-ratio: {{ s.mm_shop_ratio | default: '4 / 5' }}; --mm-shop-link-size: {{ s.mm_shop_link_size | default: 26 }}px; --mm-shop-accent: {{ s.mm_shop_accent | default: '#3F6E9E' }}; --mm-shop-nav: {{ s.mm_shop_nav_width | default: 33 }}%;"
+>
+  <div class="mm-shop__nav mega-menu__column">
+    <div>
+      {%- if s.mm_shop_label != blank -%}<p class="mm-shop__label">{{ s.mm_shop_label | escape }}</p>{%- endif -%}
+      <ul class="mm-shop__list list-unstyled" role="list">
+        {%- for l in parent_link.links -%}
+          {%- liquid
+            assign count = nil
+            case l.type
+              when 'collection_link'
+                assign count = l.object.all_products_count
+              when 'catalog_link'
+                assign count = collections.all.all_products_count
+            endcase
+          -%}
+          <li>
+            <a class="mm-shop__link" href="{{ l.url }}"{% if l.current %} aria-current="page"{% endif %}>
+              {{- l.title | escape -}}
+              {%- if s.mm_shop_counts and count != nil -%}<sup class="mm-shop__count">{{ count }}</sup>{%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    {%- if s.mm_shop_foot_label != blank or s.mm_shop_note != blank -%}
+      <div class="mm-shop__foot">
+        {%- if s.mm_shop_foot_label != blank -%}
+          <a class="mm-shop__foot-link" href="{{ s.mm_shop_foot_link | default: all_url }}">{{ s.mm_shop_foot_label | escape }} <span aria-hidden="true">→</span></a>
+        {%- endif -%}
+        {%- if s.mm_shop_note != blank -%}<p class="mm-shop__note">{{ s.mm_shop_note | escape }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <ul class="mm-shop__cards list-unstyled" role="list">
+    {%- assign shown = 0 -%}
+    {%- for l in parent_link.links -%}
+      {%- liquid
+        if shown >= max_cards
+          break
+        endif
+        if s.mm_shop_skip_all
+          if l.type == 'catalog_link' or l.type == 'collections_link' or l.url == all_url
+            continue
+          endif
+        endif
+        assign shown = shown | plus: 1
+        assign image_key = 'mm_shop_card_' | append: shown | append: '_image'
+        assign badge_key = 'mm_shop_card_' | append: shown | append: '_badge'
+        assign card_image = s[image_key]
+        if card_image == blank
+          assign card_image = l.object.featured_image | default: l.object.image
+        endif
+        assign card_badge = s[badge_key]
+        assign count = nil
+        case l.type
+          when 'collection_link'
+            assign count = l.object.all_products_count
+          when 'catalog_link'
+            assign count = collections.all.all_products_count
+        endcase
+      -%}
+      <li class="mm-shop__card mega-menu__column">
+        <a class="mm-shop__card-link" href="{{ l.url }}">
+          <span class="mm-shop__media">
+            {%- if card_image != blank -%}
+              {{ card_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300,450,600,900', sizes: '(min-width: 990px) 17vw, 30vw', alt: l.title, class: 'mm-shop__img' }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'mm-shop__img mm-shop__img--empty' }}
+            {%- endif -%}
+            {%- if card_badge != blank -%}<span class="mm-shop__badge">{{ card_badge | escape }}</span>{%- endif -%}
+          </span>
+          <span class="mm-shop__caption">
+            <span class="mm-shop__title">{{ l.title | escape }}</span>
+            {%- if s.mm_shop_counts and count != nil -%}<span class="mm-shop__card-count">{{ count }}</span>{%- endif -%}
+          </span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>

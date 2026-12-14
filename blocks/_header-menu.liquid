@@ -150,6 +150,24 @@
                 style="{% render 'submenu-font-styles', settings: block_settings %}"
               >
                 {% assign list_id = 'MegaMenuList-' | append: forloop.index %}
+                {%- liquid
+                  assign use_shop_panel = false
+                  if block_settings.mm_shop_enable
+                    assign use_shop_panel = true
+                    if block_settings.mm_shop_menu_item != blank
+                      assign shop_wanted = block_settings.mm_shop_menu_item | strip | downcase
+                      assign shop_current = link.title | strip | downcase
+                      if shop_wanted != shop_current
+                        assign use_shop_panel = false
+                      endif
+                    endif
+                  endif
+                -%}
+                {%- if use_shop_panel -%}
+                <div class="mega-menu mm-shop-wrap">
+                  {% render 'mm-mega-shop', parent_link: link, menu_settings: block_settings %}
+                </div>
+                {%- else -%}
                 <div class="mega-menu section section--full-width-margin section--{{ section.settings.section_width }}">
                   <div
                     class="mega-menu__grid"
@@ -186,6 +204,7 @@
                     %}
                   </div>
                 </div>
+                {%- endif -%}
               </div>
             </div>
           {%- endif -%}
@@ -1117,6 +1136,174 @@
         }
       ],
       "default": "collection_images"
+    },
+    {
+      "type": "header",
+      "content": "Shop panel"
+    },
+    {
+      "type": "checkbox",
+      "id": "mm_shop_enable",
+      "label": "Use shop panel layout",
+      "info": "Links on the left, images of the sub-links on the right. Replaces the normal dropdown for the menu item below.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "mm_shop_menu_item",
+      "label": "Menu item",
+      "info": "Write the menu item title, for example Products. Leave empty to use it under every dropdown.",
+      "default": "Products",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "mm_shop_label",
+      "label": "Small heading",
+      "default": "Shop",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "mm_shop_counts",
+      "label": "Show product counts",
+      "default": true,
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "range",
+      "id": "mm_shop_link_size",
+      "label": "Link size",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 26,
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "range",
+      "id": "mm_shop_nav_width",
+      "label": "Link column width",
+      "min": 20,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": 33,
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "mm_shop_foot_label",
+      "label": "Bottom link label",
+      "default": "Order colour samples",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "url",
+      "id": "mm_shop_foot_link",
+      "label": "Bottom link",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "mm_shop_note",
+      "label": "Bottom note",
+      "default": "Printed to order in Istanbul",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "color",
+      "id": "mm_shop_accent",
+      "label": "Accent colour",
+      "info": "Bottom link and small card labels.",
+      "default": "#3F6E9E",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "range",
+      "id": "mm_shop_cards",
+      "label": "Number of image cards",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 4,
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "mm_shop_skip_all",
+      "label": "Leave Shop all out of the cards",
+      "default": true,
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "select",
+      "id": "mm_shop_ratio",
+      "label": "Card shape",
+      "options": [
+        { "value": "3 / 4", "label": "Tall" },
+        { "value": "4 / 5", "label": "Portrait" },
+        { "value": "1 / 1", "label": "Square" }
+      ],
+      "default": "4 / 5",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "mm_shop_card_1_image",
+      "label": "Card 1 image",
+      "info": "Empty uses the collection image.",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "mm_shop_card_1_badge",
+      "label": "Card 1 small label",
+      "info": "For example Coming soon.",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "mm_shop_card_2_image",
+      "label": "Card 2 image",
+      "info": "Empty uses the collection image.",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "mm_shop_card_2_badge",
+      "label": "Card 2 small label",
+      "info": "For example Coming soon.",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "mm_shop_card_3_image",
+      "label": "Card 3 image",
+      "info": "Empty uses the collection image.",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "mm_shop_card_3_badge",
+      "label": "Card 3 small label",
+      "info": "For example Coming soon.",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "mm_shop_card_4_image",
+      "label": "Card 4 image",
+      "info": "Empty uses the collection image.",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "mm_shop_card_4_badge",
+      "label": "Card 4 small label",
+      "info": "For example Coming soon.",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
     },
     {
       "type": "paragraph",

@@ -102,3 +102,30 @@ body:is(.page-width-wide,.page-width-normal,.page-width-narrow,.page-width-conte
 /* Image comparison sections and the homepage FAQ keep the theme's original side margin and max width */
 .shopify-section:is(:has(.comparison-slider),[id$="__section_3HAnjw"]){--page-margin:max(16px,var(--safe-area-inset-left,0px),var(--safe-area-inset-right,0px));--page-content-width:var(--narrow-page-width);--page-width:calc(var(--page-content-width) + (var(--page-margin) * 2))}
 @media screen and (min-width:750px){.shopify-section:is(:has(.comparison-slider),[id$="__section_3HAnjw"]){--page-margin:max(40px,var(--safe-area-inset-left,0px),var(--safe-area-inset-right,0px))}}
+
+/* Mega menu "Shop panel" (Menu block: Shop panel) */
+.mega-menu.mm-shop-wrap{display:block;flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box;padding-inline:16px}
+.mm-shop{display:grid;grid-template-columns:minmax(0,var(--mm-shop-nav,33%)) minmax(0,1fr);gap:24px;width:100%;color:var(--color-foreground)}
+.mm-shop__nav{display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:100%}
+.mm-shop__label,.mm-shop__note,.mm-shop__card-count,.mm-shop__badge{font-family:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:400;line-height:1.4;letter-spacing:.06em;text-transform:uppercase}
+.mm-shop__label{margin:0 0 14px;opacity:.6}
+.mm-shop__list{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.mm-shop__link{display:inline-flex;align-items:flex-start;gap:3px;font-family:'MM Proxima Nova',Arial,sans-serif;font-size:var(--mm-shop-link-size,26px);font-weight:400;line-height:1.25;letter-spacing:-.01em;text-transform:none;color:inherit;text-decoration:none;transition:opacity .25s}
+.mm-shop__list:has(.mm-shop__link:hover) .mm-shop__link:not(:hover){opacity:var(--opacity-subdued-text,.4)}
+.mm-shop__count{font-size:9px;line-height:1;letter-spacing:0;opacity:.55;translate:0 .35em;top:0}
+.mm-shop__foot{display:grid;gap:10px}
+.mm-shop__foot-link{justify-self:start;font-family:'MM Proxima Nova',Arial,sans-serif;font-size:15px;color:var(--mm-shop-accent);text-decoration:none}
+.mm-shop__foot-link span{display:inline-block;transition:translate .25s}
+.mm-shop__foot-link:hover span{translate:3px 0}
+.mm-shop__note{margin:0;opacity:.6}
+.mm-shop__cards{list-style:none;display:grid;align-items:start;grid-template-columns:repeat(var(--mm-shop-cards,4),minmax(0,1fr));gap:8px;margin:0;padding:0}
+.mm-shop__card-link{display:grid;gap:10px;color:inherit;text-decoration:none}
+.mm-shop__media{position:relative;display:block;aspect-ratio:var(--mm-shop-ratio,4 / 5);overflow:hidden;background:color-mix(in srgb,currentColor 6%,transparent)}
+.mm-shop__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1s cubic-bezier(.22,1,.36,1)}
+.mm-shop__card-link:hover .mm-shop__img{scale:1.03}
+.mm-shop__badge{position:absolute;top:12px;left:12px;color:var(--mm-shop-accent)}
+.mm-shop__caption{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.mm-shop__title{font-family:'MM Proxima Nova',Arial,sans-serif;font-size:15px;line-height:1.3;text-transform:none}
+.mm-shop__card-count{opacity:.6}
+@media screen and (max-width:989px){.mm-shop{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.mm-shop__cards{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-shop__card:nth-child(n+3){display:none}}
+@media(prefers-reduced-motion:reduce){.mm-shop__img,.mm-shop__foot-link span{transition:none}}
