@@ -9,6 +9,13 @@
  */
 {
   "sections": {
+    "mm_category_bar": {
+      "type": "mm-collection-bar",
+      "settings": {
+        "menu": "main-menu",
+        "menu_item": "Products"
+      }
+    },
     "layered_slideshow_ceRdeV": {
       "type": "layered-slideshow",
       "blocks": {
@@ -706,6 +713,7 @@
     "layered_slideshow_ceRdeV",
     "mm_shop_hero_HrKUAT",
     "section",
+    "mm_category_bar",
     "main"
   ]
 }

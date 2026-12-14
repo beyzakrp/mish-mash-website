@@ -1,0 +1,233 @@
+{%- liquid
+  assign current_url = collection.url | default: request.path
+  assign base_collection = section.settings.filter_collection | default: collection
+  assign all_url = section.settings.all_link | default: base_collection.url | default: routes.all_products_collection_url
+  assign filter_words = section.settings.filter_name | downcase | split: ','
+  assign colour_filter = nil
+  for f in collection.filters
+    if f.type != 'list'
+      continue
+    endif
+    assign f_label = f.label | downcase
+    assign f_param = f.param_name | downcase
+    for w in filter_words
+      assign word = w | strip
+      if word != blank
+        if f_label contains word or f_param contains word
+          assign colour_filter = f
+          break
+        endif
+      endif
+    endfor
+    if colour_filter
+      break
+    endif
+  endfor
+  assign cat_links = section.settings.menu.links
+  if section.settings.menu_item != blank
+    assign wanted = section.settings.menu_item | strip | downcase
+    for top in section.settings.menu.links
+      assign top_title = top.title | strip | downcase
+      if top_title == wanted
+        assign cat_links = top.links
+        break
+      endif
+    endfor
+  endif
+  assign link_mode = section.settings.link_mode
+  assign filter_param = section.settings.filter_param
+  assign active_types = '|'
+  assign has_active_type = false
+  for f in collection.filters
+    if f.param_name == filter_param
+      for av in f.active_values
+        assign av_label = av.value | default: av.label | strip | downcase
+        assign active_types = active_types | append: av_label | append: '|'
+        assign has_active_type = true
+      endfor
+    endif
+  endfor
+  assign colour_map = section.settings.colour_map | newline_to_br | replace: '<br />', ',' | split: ','
+-%}
+<div class="mm-cbar" id="mm-{{ section.id }}">
+  <nav class="mm-cbar__cats" aria-label="{{ section.settings.nav_label | escape }}">
+    <ul class="mm-cbar__list" role="list">
+      {%- if section.settings.all_label != blank -%}
+        {%- liquid
+          assign is_all = false
+          if collection.handle == base_collection.handle or current_url == all_url
+            assign is_all = true
+          endif
+          if link_mode == 'filter' and has_active_type
+            assign is_all = false
+          endif
+        -%}
+        <li><a class="mm-cbar__cat{% if is_all %} is-active{% endif %}" href="{{ all_url }}"{% if is_all %} aria-current="page"{% endif %}>{{ section.settings.all_label | escape }}</a></li>
+      {%- endif -%}
+      {%- for l in cat_links -%}
+        {%- liquid
+          if section.settings.all_label != blank
+            if l.type == 'catalog_link' or l.url == all_url or l.url == routes.all_products_collection_url or l.object.handle == base_collection.handle
+              continue
+            endif
+          endif
+          assign is_active = false
+          if l.url == current_url or l.current
+            assign is_active = true
+          endif
+        -%}
+        {%- capture l_href -%}{% render 'mm-filter-link', link: l, mode: link_mode, param: filter_param, map: section.settings.filter_map, base: base_collection %}{%- endcapture -%}
+        {%- capture l_values -%}{% render 'mm-filter-link', link: l, mode: link_mode, param: filter_param, map: section.settings.filter_map, base: base_collection, return: 'values' %}{%- endcapture -%}
+        {%- liquid
+          if l_values != blank
+            assign is_active = has_active_type
+            assign l_value_list = l_values | split: '|'
+            for v in l_value_list
+              assign v_key = v | strip | downcase | prepend: '|' | append: '|'
+              unless active_types contains v_key
+                assign is_active = false
+              endunless
+            endfor
+          endif
+        -%}
+        <li><a class="mm-cbar__cat{% if is_active %} is-active{% endif %}" href="{{ l_href }}"{% if is_active %} aria-current="page"{% endif %}>{{ l.title | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+
+  {%- if section.settings.show_colours and colour_filter -%}
+    <div class="mm-cbar__colours" role="group" aria-label="{{ colour_filter.label | escape }}">
+      {%- for value in colour_filter.values -%}
+        {%- liquid
+          if value.count == 0 and value.active == false and section.settings.hide_empty
+            continue
+          endif
+          assign swatch_colour = nil
+          assign swatch_image = nil
+          if value.swatch.color
+            assign swatch_colour = value.swatch.color
+          elsif value.swatch.image
+            assign swatch_image = value.swatch.image
+          endif
+          if swatch_colour == nil and swatch_image == nil
+            assign value_name = value.label | strip | downcase
+            for pair in colour_map
+              assign parts = pair | split: ':'
+              assign pair_name = parts[0] | strip | downcase
+              if pair_name == value_name
+                assign swatch_colour = parts[1] | strip
+                break
+              endif
+            endfor
+          endif
+          if swatch_colour == nil and swatch_image == nil
+            assign swatch_colour = value.label | strip | downcase | replace: ' ', ''
+          endif
+          if value.active
+            assign value_url = value.url_to_remove
+          else
+            assign value_url = value.url_to_add
+          endif
+        -%}
+        <a
+          class="mm-cbar__swatch{% if value.active %} is-active{% endif %}{% if value.count == 0 and value.active == false %} is-empty{% endif %}"
+          href="{{ value_url }}"
+          title="{{ value.label | escape }}"
+          aria-label="{{ value.label | escape }}"
+          {% if value.active %}aria-pressed="true"{% else %}aria-pressed="false"{% endif %}
+          rel="nofollow"
+          style="{% if swatch_image %}background-image: url({{ swatch_image | image_url: width: 60 }});{% else %}--mm-cbar-c: {{ swatch_colour }};{% endif %}"
+        ></a>
+      {%- endfor -%}
+      {%- if section.settings.clear_label != blank and colour_filter.active_values.size > 0 -%}
+        <a class="mm-cbar__clear" href="{{ colour_filter.url_to_remove }}" rel="nofollow">{{ section.settings.clear_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% style %}
+#mm-{{ section.id }}{--mm-cbar-size:{{ section.settings.swatch_size }}px;--mm-cbar-font:{{ section.settings.font_size }}px;padding:{{ section.settings.padding_top }}px {{ section.settings.padding_side }}px {{ section.settings.padding_bottom }}px;background:{{ section.settings.background }};color:{{ section.settings.text_color }}}
+{% endstyle %}
+
+{% stylesheet %}
+.mm-cbar{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.mm-cbar__list{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:0;list-style:none}
+.mm-cbar__cat{font-family:var(--font-body--family);font-size:var(--mm-cbar-font,14px);font-weight:600;line-height:1.4;color:inherit;text-decoration:none;opacity:.85;transition:opacity .2s}
+.mm-cbar__cat:hover{opacity:1}
+.mm-cbar__cat.is-active{opacity:1;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.mm-cbar__colours{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mm-cbar__swatch{display:block;color:inherit;flex:none;width:var(--mm-cbar-size,20px);height:var(--mm-cbar-size,20px);border-radius:50%;background:var(--mm-cbar-c,#ddd) center/cover;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08);transition:scale .2s}
+.mm-cbar__swatch:hover{scale:1.12}
+.mm-cbar__swatch.is-active{outline:1.5px solid currentColor;outline-offset:2px}
+.mm-cbar__swatch.is-empty{opacity:.3;pointer-events:none}
+.mm-cbar__clear{margin-left:6px;font-family:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:inherit;opacity:.6}
+@media(max-width:749px){
+  .mm-cbar{flex-direction:column;align-items:flex-start}
+  .mm-cbar__list{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px}
+  .mm-cbar__list>li{flex:none}
+}
+@media(prefers-reduced-motion:reduce){.mm-cbar__swatch,.mm-cbar__cat{transition:none}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "MM · Category bar",
+  "tag": "section",
+  "class": "mm-cbar-section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "header", "content": "Categories" },
+    { "type": "link_list", "id": "menu", "label": "Category menu", "info": "Make a menu with your collections, for example Lamps, Pendants, Vases, Objects." },
+    { "type": "text", "id": "menu_item", "label": "Menu item", "default": "Products", "info": "Shows the sub-links of this menu item, for example Products. Leave empty to show the whole menu." },
+    { "type": "text", "id": "all_label", "label": "All link label", "default": "All", "info": "Leave empty to hide it." },
+    { "type": "url", "id": "all_link", "label": "All link", "info": "Empty uses all products." },
+    {
+      "type": "select",
+      "id": "link_mode",
+      "label": "Category links open",
+      "options": [
+        { "value": "filter", "label": "All products, filtered" },
+        { "value": "collection", "label": "The collection page" }
+      ],
+      "default": "filter"
+    },
+    {
+      "type": "collection",
+      "id": "filter_collection",
+      "label": "Page that opens with the filter",
+      "info": "Empty uses the collection this page shows."
+    },
+    {
+      "type": "text",
+      "id": "filter_param",
+      "label": "Filter used for categories",
+      "info": "filter.p.product_type uses Product type. filter.p.tag uses tags. The filter must be on in Search & Discovery.",
+      "default": "filter.p.product_type"
+    },
+    {
+      "type": "textarea",
+      "id": "filter_map",
+      "label": "Menu title to filter value",
+      "info": "Only when the product type differs from the menu title. One per line, for example Objects:Candle|Clock"
+    },
+    { "type": "text", "id": "nav_label", "label": "Name for screen readers", "default": "Categories" },
+    { "type": "range", "id": "font_size", "label": "Text size", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 14 },
+    { "type": "header", "content": "Colours" },
+    { "type": "checkbox", "id": "show_colours", "label": "Show colour filter", "default": true },
+    { "type": "paragraph", "content": "Uses the colour filter from Search & Discovery. Add a Color filter there and give the colour options swatches." },
+    { "type": "text", "id": "filter_name", "label": "Filter name", "default": "color, colour, renk", "info": "The filter whose name contains one of these words is used." },
+    { "type": "range", "id": "swatch_size", "label": "Swatch size", "min": 12, "max": 32, "step": 2, "unit": "px", "default": 20 },
+    { "type": "checkbox", "id": "hide_empty", "label": "Hide colours with no products", "default": true },
+    { "type": "text", "id": "clear_label", "label": "Clear link label", "default": "Clear" },
+    { "type": "textarea", "id": "colour_map", "label": "Colours without a swatch", "info": "One per line: colour name:#hex. Used only when Shopify has no swatch for that colour.", "default": "Wine:#71253D\nMustard:#CDC167\nOrange:#F0541A\nSoft blue:#B5D4F4" },
+    { "type": "header", "content": "Spacing and colours" },
+    { "type": "range", "id": "padding_side", "label": "Side padding", "min": 0, "max": 64, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 16 },
+    { "type": "color", "id": "background", "label": "Background", "default": "#FAF9F5" },
+    { "type": "color", "id": "text_color", "label": "Text colour", "default": "#171514" }
+  ],
+  "presets": [{ "name": "MM · Category bar" }]
+}
+{% endschema %}

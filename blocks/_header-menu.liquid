@@ -1221,6 +1221,38 @@
       "visible_if": "{{ block.settings.mm_shop_enable }}"
     },
     {
+      "type": "select",
+      "id": "mm_shop_link_mode",
+      "label": "Category links open",
+      "options": [
+        { "value": "filter", "label": "All products, filtered" },
+        { "value": "collection", "label": "The collection page" }
+      ],
+      "default": "filter",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "collection",
+      "id": "mm_shop_filter_collection",
+      "label": "Page that opens with the filter",
+      "info": "Pick your all products collection. Empty uses /collections/all."
+    },
+    {
+      "type": "text",
+      "id": "mm_shop_filter_param",
+      "label": "Filter used for categories",
+      "info": "filter.p.product_type uses Product type. filter.p.tag uses tags. The filter must be on in Search & Discovery.",
+      "default": "filter.p.product_type",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "textarea",
+      "id": "mm_shop_filter_map",
+      "label": "Menu title to filter value",
+      "info": "Only when the product type differs from the menu title. One per line, for example Objects:Candle|Clock",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
       "type": "range",
       "id": "mm_shop_cards",
       "label": "Number of image cards",

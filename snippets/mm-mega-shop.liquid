@@ -27,8 +27,9 @@
                 assign count = collections.all.all_products_count
             endcase
           -%}
+          {%- capture l_href -%}{% render 'mm-filter-link', link: l, mode: s.mm_shop_link_mode, param: s.mm_shop_filter_param, map: s.mm_shop_filter_map, base: s.mm_shop_filter_collection %}{%- endcapture -%}
           <li>
-            <a class="mm-shop__link" href="{{ l.url }}"{% if l.current %} aria-current="page"{% endif %}>
+            <a class="mm-shop__link" href="{{ l_href }}"{% if l.current %} aria-current="page"{% endif %}>
               {{- l.title | escape -}}
               {%- if s.mm_shop_counts and count != nil -%}<sup class="mm-shop__count">{{ count }}</sup>{%- endif -%}
             </a>
@@ -54,7 +55,7 @@
           break
         endif
         if s.mm_shop_skip_all
-          if l.type == 'catalog_link' or l.type == 'collections_link' or l.url == all_url
+          if l.type == 'catalog_link' or l.type == 'collections_link' or l.url == all_url or l.url == s.mm_shop_filter_collection.url
             continue
           endif
         endif
@@ -74,8 +75,9 @@
             assign count = collections.all.all_products_count
         endcase
       -%}
+      {%- capture l_href -%}{% render 'mm-filter-link', link: l, mode: s.mm_shop_link_mode, param: s.mm_shop_filter_param, map: s.mm_shop_filter_map, base: s.mm_shop_filter_collection %}{%- endcapture -%}
       <li class="mm-shop__card mega-menu__column">
-        <a class="mm-shop__card-link" href="{{ l.url }}">
+        <a class="mm-shop__card-link" href="{{ l_href }}">
           <span class="mm-shop__media">
             {%- if card_image != blank -%}
               {{ card_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300,450,600,900', sizes: '(min-width: 990px) 17vw, 30vw', alt: l.title, class: 'mm-shop__img' }}

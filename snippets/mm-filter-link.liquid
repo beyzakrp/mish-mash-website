@@ -1,0 +1,53 @@
+{%- doc -%}
+  Turns a collection menu link into a link to the all products page with a filter selected.
+  Outputs the URL, or with return 'values' the filter values joined by |.
+
+  @param {object} link - The menu link.
+  @param {string} mode - 'filter' to rewrite collection links, anything else keeps the link as it is.
+  @param {string} param - The filter parameter, for example filter.p.product_type.
+  @param {string} [map] - Lines of "Menu title:value" or "Menu title:value1|value2".
+  @param {object} [base] - The collection to open with the filter. Defaults to all products.
+  @param {string} [return] - 'values' to output the filter values instead of the URL.
+{%- enddoc -%}
+{%- liquid
+  assign all_url = routes.all_products_collection_url
+  assign base_url = base.url | default: all_url
+  assign base_handle = base.handle | default: 'all'
+  assign out_url = link.url
+  assign out_values = ''
+  assign is_base = false
+  if link.type == 'catalog_link' or link.url == all_url or link.url == base_url
+    assign is_base = true
+  elsif link.type == 'collection_link' and link.object.handle == base_handle
+    assign is_base = true
+  endif
+  if mode == 'filter' and is_base
+    assign out_url = base_url
+  elsif mode == 'filter' and link.type == 'collection_link' and param != blank
+    assign key = link.title | strip | downcase
+    assign out_values = link.title | strip
+    assign map_lines = map | newline_to_br | split: '<br />'
+    for line in map_lines
+      assign parts = line | split: ':'
+      assign map_key = parts[0] | strip | downcase
+      if map_key == key and parts[1] != blank
+        assign out_values = parts[1] | strip
+        break
+      endif
+    endfor
+    assign value_list = out_values | split: '|'
+    assign out_url = base_url | append: '?'
+    for v in value_list
+      assign v_clean = v | strip | url_encode
+      unless forloop.first
+        assign out_url = out_url | append: '&'
+      endunless
+      assign out_url = out_url | append: param | append: '=' | append: v_clean
+    endfor
+  endif
+  if return == 'values'
+    echo out_values
+  else
+    echo out_url
+  endif
+-%}
