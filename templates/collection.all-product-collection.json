@@ -683,7 +683,7 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
         "padding-block-end": 32,
-        "card_style": "mishmash",
+        "card_style": "minimal",
         "card_columns": 4,
         "card_columns_mobile": "2",
         "card_edge_to_edge": true,
