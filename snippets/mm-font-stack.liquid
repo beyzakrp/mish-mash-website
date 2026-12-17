@@ -1,0 +1,13 @@
+{%- doc -%}
+  Outputs a CSS font-family stack for a font key.
+
+  @param {string} key - proxima, cocogoose, heading, body, system or mono.
+{%- enddoc -%}
+{%- case key -%}
+  {%- when 'cocogoose' -%}'MM Cocogoose','MM Proxima Nova',Arial,sans-serif
+  {%- when 'heading' -%}var(--font-heading--family)
+  {%- when 'body' -%}var(--font-body--family)
+  {%- when 'mono' -%}ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace
+  {%- when 'system' -%}'Helvetica Neue',Helvetica,Arial,sans-serif
+  {%- else -%}'MM Proxima Nova',Arial,sans-serif
+{%- endcase -%}

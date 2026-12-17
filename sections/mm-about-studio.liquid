@@ -2,7 +2,7 @@
   {%- for block in section.blocks -%}
     {%- case block.type -%}
       {%- when 'hero' -%}
-        <div class="mm-st__hero" {{ block.shopify_attributes }}>
+        <div class="mm-st__hero" style="{%- if block.settings.heading_font != 'section' -%}{%- capture f -%}{% render 'mm-font-stack', key: block.settings.heading_font %}{%- endcapture -%}--mm-st-display-font: {{ f }};{%- endif -%}{%- if block.settings.heading_weight != 'section' -%}--mm-st-display-weight: {{ block.settings.heading_weight }};{%- endif -%}{%- if block.settings.tagline_font != 'section' -%}{%- capture f -%}{% render 'mm-font-stack', key: block.settings.tagline_font %}{%- endcapture -%}--mm-st-tagline-font: {{ f }};{%- endif -%}{%- if block.settings.tagline_weight != 'section' -%}--mm-st-tagline-weight: {{ block.settings.tagline_weight }};{%- endif -%}" {{ block.shopify_attributes }}>
           {%- if block.settings.heading != blank -%}<h1 class="mm-st__display">{{ block.settings.heading | escape | newline_to_br }}</h1>{%- endif -%}
           {%- if block.settings.tagline != blank -%}<p class="mm-st__tagline">{{ block.settings.tagline | escape | newline_to_br }}</p>{%- endif -%}
         </div>
@@ -18,7 +18,7 @@
         </figure>
 
       {%- when 'text_row' -%}
-        <div class="mm-st__row" {{ block.shopify_attributes }}>
+        <div class="mm-st__row" style="{%- if block.settings.label_font != 'section' -%}{%- capture f -%}{% render 'mm-font-stack', key: block.settings.label_font %}{%- endcapture -%}--mm-st-label-font: {{ f }};{%- endif -%}{%- if block.settings.label_weight != 'section' -%}--mm-st-label-weight: {{ block.settings.label_weight }};{%- endif -%}{%- if block.settings.text_font != 'section' -%}{%- capture f -%}{% render 'mm-font-stack', key: block.settings.text_font %}{%- endcapture -%}--mm-st-body-font: {{ f }};{%- endif -%}{%- if block.settings.text_weight != 'section' -%}--mm-st-body-weight: {{ block.settings.text_weight }};{%- endif -%}{%- if block.settings.link_font != 'section' -%}{%- capture f -%}{% render 'mm-font-stack', key: block.settings.link_font %}{%- endcapture -%}--mm-st-link-font: {{ f }};{%- endif -%}{%- if block.settings.link_weight != 'section' -%}--mm-st-link-weight: {{ block.settings.link_weight }};{%- endif -%}" {{ block.shopify_attributes }}>
           <p class="mm-st__small mm-st__label">{{ block.settings.label | escape }}</p>
           <div class="mm-st__body">
             {%- if block.settings.text != blank -%}<div class="mm-st__text">{{ block.settings.text }}</div>{%- endif -%}
@@ -29,7 +29,7 @@
         </div>
 
       {%- when 'statement' -%}
-        <div class="mm-st__statement{% if block.settings.show_line %} mm-st__statement--line{% endif %}" {{ block.shopify_attributes }}>
+        <div class="mm-st__statement{% if block.settings.show_line %} mm-st__statement--line{% endif %}" style="{%- if block.settings.text_font != 'section' -%}{%- capture f -%}{% render 'mm-font-stack', key: block.settings.text_font %}{%- endcapture -%}--mm-st-statement-font: {{ f }};{%- endif -%}{%- if block.settings.text_weight != 'section' -%}--mm-st-statement-weight: {{ block.settings.text_weight }};{%- endif -%}" {{ block.shopify_attributes }}>
           <p class="mm-st__big">{{ block.settings.text | escape | newline_to_br }}</p>
         </div>
 
@@ -48,14 +48,7 @@
 {%- for k in font_keys -%}
   {%- assign fam_key = k | append: '_font' -%}
   {%- assign w_key = k | append: '_weight' -%}
-  {%- case st[fam_key] -%}
-    {%- when 'cocogoose' -%}{%- assign fam = "'MM Cocogoose','MM Proxima Nova',Arial,sans-serif" -%}
-    {%- when 'heading' -%}{%- assign fam = 'var(--font-heading--family)' -%}
-    {%- when 'body' -%}{%- assign fam = 'var(--font-body--family)' -%}
-    {%- when 'mono' -%}{%- assign fam = "ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" -%}
-    {%- when 'system' -%}{%- assign fam = "'Helvetica Neue',Helvetica,Arial,sans-serif" -%}
-    {%- else -%}{%- assign fam = "'MM Proxima Nova',Arial,sans-serif" -%}
-  {%- endcase -%}
+  {%- capture fam -%}{% render 'mm-font-stack', key: st[fam_key] %}{%- endcapture -%}
   --mm-st-{{ k }}-font:{{ fam }};--mm-st-{{ k }}-weight:{{ st[w_key] }};
 {%- endfor -%}
 --mm-st-tagline:{{ st.tagline_size }}px;--mm-st-label:{{ st.label_size }}px;--mm-st-link:{{ st.link_size }}px;--mm-st-display-w:{{ st.display_width }}%;--mm-st-big-w:{{ st.statement_width }}%;--mm-st-display-ls:{{ st.display_spacing | divided_by: 100.0 }}em;--mm-st-display-lh:{{ st.display_line_height | divided_by: 100.0 }}}
@@ -94,6 +87,13 @@
   .mm-st__img{aspect-ratio:var(--mm-st-ratio-m,4 / 3)}
   .mm-st__row{grid-template-columns:1fr;gap:18px}
 }
+.mm-st :is(.mm-st__text,.mm-st__text *){font-family:var(--mm-st-body-font);font-weight:var(--mm-st-body-weight)}
+.mm-st .mm-st__text :is(strong,b){font-weight:700}
+.mm-st p.mm-st__tagline{font-family:var(--mm-st-tagline-font);font-weight:var(--mm-st-tagline-weight)}
+.mm-st p.mm-st__label,.mm-st figcaption.mm-st__small{font-family:var(--mm-st-label-font);font-weight:var(--mm-st-label-weight)}
+.mm-st a.mm-st__link{font-family:var(--mm-st-link-font);font-weight:var(--mm-st-link-weight)}
+.mm-st h1.mm-st__display{font-family:var(--mm-st-display-font);font-weight:var(--mm-st-display-weight,400)}
+.mm-st p.mm-st__big{font-family:var(--mm-st-statement-font);font-weight:var(--mm-st-statement-weight,400)}
 {% endstylesheet %}
 
 {% schema %}
@@ -703,6 +703,154 @@
           "id": "tagline",
           "label": "Small text on the right",
           "default": "Everyday objects with a little more character."
+        },
+        {
+          "type": "header",
+          "content": "Fonts"
+        },
+        {
+          "type": "select",
+          "id": "heading_font",
+          "label": "Heading font",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Section default"
+            },
+            {
+              "value": "proxima",
+              "label": "Proxima Nova"
+            },
+            {
+              "value": "cocogoose",
+              "label": "Cocogoose"
+            },
+            {
+              "value": "heading",
+              "label": "Site heading font"
+            },
+            {
+              "value": "body",
+              "label": "Site body font"
+            },
+            {
+              "value": "system",
+              "label": "Helvetica"
+            },
+            {
+              "value": "mono",
+              "label": "Monospace"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "heading_weight",
+          "label": "Heading weight",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Section default"
+            },
+            {
+              "value": "300",
+              "label": "Light"
+            },
+            {
+              "value": "400",
+              "label": "Regular"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            },
+            {
+              "value": "800",
+              "label": "Extra bold"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "tagline_font",
+          "label": "Small text font",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Section default"
+            },
+            {
+              "value": "proxima",
+              "label": "Proxima Nova"
+            },
+            {
+              "value": "cocogoose",
+              "label": "Cocogoose"
+            },
+            {
+              "value": "heading",
+              "label": "Site heading font"
+            },
+            {
+              "value": "body",
+              "label": "Site body font"
+            },
+            {
+              "value": "system",
+              "label": "Helvetica"
+            },
+            {
+              "value": "mono",
+              "label": "Monospace"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "tagline_weight",
+          "label": "Small text weight",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Section default"
+            },
+            {
+              "value": "300",
+              "label": "Light"
+            },
+            {
+              "value": "400",
+              "label": "Regular"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            },
+            {
+              "value": "800",
+              "label": "Extra bold"
+            }
+          ]
         }
       ]
     },
@@ -798,6 +946,226 @@
           "type": "url",
           "id": "link",
           "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Fonts"
+        },
+        {
+          "type": "select",
+          "id": "label_font",
+          "label": "Label font",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Section default"
+            },
+            {
+              "value": "proxima",
+              "label": "Proxima Nova"
+            },
+            {
+              "value": "cocogoose",
+              "label": "Cocogoose"
+            },
+            {
+              "value": "heading",
+              "label": "Site heading font"
+            },
+            {
+              "value": "body",
+              "label": "Site body font"
+            },
+            {
+              "value": "system",
+              "label": "Helvetica"
+            },
+            {
+              "value": "mono",
+              "label": "Monospace"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "label_weight",
+          "label": "Label weight",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Section default"
+            },
+            {
+              "value": "300",
+              "label": "Light"
+            },
+            {
+              "value": "400",
+              "label": "Regular"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            },
+            {
+              "value": "800",
+              "label": "Extra bold"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "text_font",
+          "label": "Text font",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Section default"
+            },
+            {
+              "value": "proxima",
+              "label": "Proxima Nova"
+            },
+            {
+              "value": "cocogoose",
+              "label": "Cocogoose"
+            },
+            {
+              "value": "heading",
+              "label": "Site heading font"
+            },
+            {
+              "value": "body",
+              "label": "Site body font"
+            },
+            {
+              "value": "system",
+              "label": "Helvetica"
+            },
+            {
+              "value": "mono",
+              "label": "Monospace"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "text_weight",
+          "label": "Text weight",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Section default"
+            },
+            {
+              "value": "300",
+              "label": "Light"
+            },
+            {
+              "value": "400",
+              "label": "Regular"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            },
+            {
+              "value": "800",
+              "label": "Extra bold"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "link_font",
+          "label": "Link font",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Section default"
+            },
+            {
+              "value": "proxima",
+              "label": "Proxima Nova"
+            },
+            {
+              "value": "cocogoose",
+              "label": "Cocogoose"
+            },
+            {
+              "value": "heading",
+              "label": "Site heading font"
+            },
+            {
+              "value": "body",
+              "label": "Site body font"
+            },
+            {
+              "value": "system",
+              "label": "Helvetica"
+            },
+            {
+              "value": "mono",
+              "label": "Monospace"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "link_weight",
+          "label": "Link weight",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Section default"
+            },
+            {
+              "value": "300",
+              "label": "Light"
+            },
+            {
+              "value": "400",
+              "label": "Regular"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            },
+            {
+              "value": "800",
+              "label": "Extra bold"
+            }
+          ]
         }
       ]
     },
@@ -816,6 +1184,82 @@
           "id": "show_line",
           "label": "Line above",
           "default": true
+        },
+        {
+          "type": "header",
+          "content": "Fonts"
+        },
+        {
+          "type": "select",
+          "id": "text_font",
+          "label": "Text font",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Section default"
+            },
+            {
+              "value": "proxima",
+              "label": "Proxima Nova"
+            },
+            {
+              "value": "cocogoose",
+              "label": "Cocogoose"
+            },
+            {
+              "value": "heading",
+              "label": "Site heading font"
+            },
+            {
+              "value": "body",
+              "label": "Site body font"
+            },
+            {
+              "value": "system",
+              "label": "Helvetica"
+            },
+            {
+              "value": "mono",
+              "label": "Monospace"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "text_weight",
+          "label": "Text weight",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Section default"
+            },
+            {
+              "value": "300",
+              "label": "Light"
+            },
+            {
+              "value": "400",
+              "label": "Regular"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semibold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            },
+            {
+              "value": "800",
+              "label": "Extra bold"
+            }
+          ]
         }
       ]
     },
