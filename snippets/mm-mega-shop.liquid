@@ -11,7 +11,7 @@
 -%}
 <div
   class="mm-shop"
-  style="--mm-shop-cards: {{ max_cards }}; --mm-shop-ratio: {{ s.mm_shop_ratio | default: '4 / 5' }}; --mm-shop-link-size: {{ s.mm_shop_link_size | default: 26 }}px; --mm-shop-accent: {{ s.mm_shop_accent | default: '#3F6E9E' }}; --mm-shop-nav: {{ s.mm_shop_nav_width | default: 33 }}%;"
+  style="--mm-shop-cards: {{ max_cards }}; --mm-shop-ratio: {{ s.mm_shop_ratio | default: '4 / 5' }}; --mm-shop-link-size: {{ s.mm_shop_link_size | default: 26 }}px; --mm-shop-accent: {{ s.mm_shop_accent | default: '#3F6E9E' }}; --mm-shop-nav: {{ s.mm_shop_nav_width | default: 33 }}%; --mm-shop-gap: {{ s.mm_shop_card_gap | default: 8 }}px;{% if s.mm_shop_card_width > 0 %} --mm-shop-card-w: {{ s.mm_shop_card_width }}px;{% endif %}{% if s.mm_shop_image_height > 0 %} --mm-shop-img-h: {{ s.mm_shop_image_height }}px;{% endif %} --mm-shop-justify: {{ s.mm_shop_cards_align | default: 'end' }};"
 >
   <div class="mm-shop__nav mega-menu__column">
     <div>

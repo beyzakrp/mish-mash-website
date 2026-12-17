@@ -1282,6 +1282,54 @@
       "visible_if": "{{ block.settings.mm_shop_enable }}"
     },
     {
+      "type": "range",
+      "id": "mm_shop_card_width",
+      "label": "Card width",
+      "info": "0 lets the cards fill the space.",
+      "min": 0,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "range",
+      "id": "mm_shop_image_height",
+      "label": "Image height",
+      "info": "0 uses the card shape.",
+      "min": 0,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "range",
+      "id": "mm_shop_card_gap",
+      "label": "Space between cards",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8,
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
+      "type": "select",
+      "id": "mm_shop_cards_align",
+      "label": "Card position",
+      "info": "Used when the cards are narrower than the space.",
+      "options": [
+        { "value": "start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "Right" }
+      ],
+      "default": "end",
+      "visible_if": "{{ block.settings.mm_shop_enable }}"
+    },
+    {
       "type": "image_picker",
       "id": "mm_shop_card_1_image",
       "label": "Card 1 image",
