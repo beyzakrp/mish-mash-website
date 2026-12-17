@@ -1,0 +1,859 @@
+<section class="mm-st" id="mm-{{ section.id }}">
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'hero' -%}
+        <div class="mm-st__hero" {{ block.shopify_attributes }}>
+          {%- if block.settings.heading != blank -%}<h1 class="mm-st__display">{{ block.settings.heading | escape | newline_to_br }}</h1>{%- endif -%}
+          {%- if block.settings.tagline != blank -%}<p class="mm-st__tagline">{{ block.settings.tagline | escape | newline_to_br }}</p>{%- endif -%}
+        </div>
+
+      {%- when 'image' -%}
+        <figure class="mm-st__figure{% if block.settings.full_bleed %} mm-st__figure--bleed{% endif %}" style="--mm-st-ratio: {{ block.settings.ratio }}; --mm-st-ratio-m: {{ block.settings.ratio_mobile }};" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 2400 | image_tag: widths: '600,900,1200,1800,2400', sizes: '100vw', loading: 'lazy', class: 'mm-st__img', alt: block.settings.image.alt }}
+          {%- else -%}
+            <img class="mm-st__img" src="{{ 'mm-reference-hero.webp' | asset_url }}" alt="" loading="lazy" width="2000" height="1333">
+          {%- endif -%}
+          {%- if block.settings.caption != blank -%}<figcaption class="mm-st__small">{{ block.settings.caption | escape }}</figcaption>{%- endif -%}
+        </figure>
+
+      {%- when 'text_row' -%}
+        <div class="mm-st__row" {{ block.shopify_attributes }}>
+          <p class="mm-st__small mm-st__label">{{ block.settings.label | escape }}</p>
+          <div class="mm-st__body">
+            {%- if block.settings.text != blank -%}<div class="mm-st__text">{{ block.settings.text }}</div>{%- endif -%}
+            {%- if block.settings.link_label != blank -%}
+              <a class="mm-st__small mm-st__link" href="{{ block.settings.link | default: routes.all_products_collection_url }}">( {{ block.settings.link_label | escape }} )</a>
+            {%- endif -%}
+          </div>
+        </div>
+
+      {%- when 'statement' -%}
+        <div class="mm-st__statement{% if block.settings.show_line %} mm-st__statement--line{% endif %}" {{ block.shopify_attributes }}>
+          <p class="mm-st__big">{{ block.settings.text | escape | newline_to_br }}</p>
+        </div>
+
+      {%- when 'spacer' -%}
+        <div class="mm-st__spacer" style="--mm-st-space: {{ block.settings.height }}px;" {{ block.shopify_attributes }}></div>
+    {%- endcase -%}
+  {%- endfor -%}
+</section>
+
+{%- liquid
+  assign st = section.settings
+  assign font_keys = 'display,tagline,label,body,link,statement' | split: ','
+-%}
+{% style %}
+#mm-{{ section.id }}{
+{%- for k in font_keys -%}
+  {%- assign fam_key = k | append: '_font' -%}
+  {%- assign w_key = k | append: '_weight' -%}
+  {%- case st[fam_key] -%}
+    {%- when 'cocogoose' -%}{%- assign fam = "'MM Cocogoose','MM Proxima Nova',Arial,sans-serif" -%}
+    {%- when 'heading' -%}{%- assign fam = 'var(--font-heading--family)' -%}
+    {%- when 'body' -%}{%- assign fam = 'var(--font-body--family)' -%}
+    {%- when 'mono' -%}{%- assign fam = "ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" -%}
+    {%- when 'system' -%}{%- assign fam = "'Helvetica Neue',Helvetica,Arial,sans-serif" -%}
+    {%- else -%}{%- assign fam = "'MM Proxima Nova',Arial,sans-serif" -%}
+  {%- endcase -%}
+  --mm-st-{{ k }}-font:{{ fam }};--mm-st-{{ k }}-weight:{{ st[w_key] }};
+{%- endfor -%}
+--mm-st-tagline:{{ st.tagline_size }}px;--mm-st-label:{{ st.label_size }}px;--mm-st-link:{{ st.link_size }}px;--mm-st-display-w:{{ st.display_width }}%;--mm-st-big-w:{{ st.statement_width }}%;--mm-st-display-ls:{{ st.display_spacing | divided_by: 100.0 }}em;--mm-st-display-lh:{{ st.display_line_height | divided_by: 100.0 }}}
+{% endstyle %}
+{% style %}
+#mm-{{ section.id }}{--mm-st-bg:{{ section.settings.background }};--mm-st-ink:{{ section.settings.text_color }};--mm-st-side:{{ section.settings.side_padding }}px;--mm-st-gap:{{ section.settings.row_spacing }}px;--mm-st-display:{{ section.settings.display_size }}px;--mm-st-big:{{ section.settings.statement_size }}px;--mm-st-body:{{ section.settings.body_size }}px;padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px}
+@media(max-width:749px){#mm-{{ section.id }}{--mm-st-side:{{ section.settings.side_padding | at_most: 16 }}px;--mm-st-gap:{{ section.settings.row_spacing | times: 0.6 | round }}px;--mm-st-display:{{ section.settings.display_size_mobile }}px;--mm-st-big:{{ section.settings.statement_size_mobile }}px;padding-top:{{ section.settings.padding_top | times: 0.6 | round }}px;padding-bottom:{{ section.settings.padding_bottom | times: 0.6 | round }}px}}
+{% endstyle %}
+
+{% stylesheet %}
+.mm-st{--mm-st-line:color-mix(in srgb,var(--mm-st-ink) 18%,transparent);--mm-st-mute:color-mix(in srgb,var(--mm-st-ink) 72%,transparent);padding-inline:var(--mm-st-side,16px);background:var(--mm-st-bg);color:var(--mm-st-ink);font-family:'MM Proxima Nova',Arial,sans-serif;font-weight:400}
+.mm-st *{box-sizing:border-box}
+.mm-st :is(h1,p,figure){margin:0}
+.mm-st a{color:inherit;text-decoration:none}
+.mm-st__small{font-family:var(--mm-st-label-font);font-weight:var(--mm-st-label-weight);font-size:var(--mm-st-label,10px);line-height:1.35;letter-spacing:.04em;text-transform:uppercase}
+.mm-st__hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding-bottom:var(--mm-st-gap)}
+.mm-st .mm-st__display{max-width:var(--mm-st-display-w,100%);font-family:var(--mm-st-display-font);font-size:var(--mm-st-display,120px);font-weight:var(--mm-st-display-weight,400);line-height:var(--mm-st-display-lh,.92);letter-spacing:var(--mm-st-display-ls,-.045em);font-synthesis:none}
+.mm-st__tagline{max-width:18ch;padding-bottom:.6em;font-family:var(--mm-st-tagline-font);font-weight:var(--mm-st-tagline-weight);font-size:var(--mm-st-tagline,10px);line-height:1.3;letter-spacing:.04em;text-transform:uppercase;text-align:right;text-align-last:justify}
+.mm-st__figure{display:grid;gap:10px;padding-bottom:var(--mm-st-gap)}
+.mm-st__figure--bleed{margin-inline:calc(var(--mm-st-side,16px) * -1)}
+.mm-st__img{display:block;width:100%;height:auto;aspect-ratio:var(--mm-st-ratio,21 / 9);object-fit:cover}
+.mm-st__row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:calc(var(--mm-st-gap) * .7) var(--mm-st-gap);border-top:1px solid var(--mm-st-line)}
+.mm-st__body{display:grid;gap:28px;align-content:start;max-width:46ch}
+.mm-st__text{display:grid;gap:1.1em;font-family:var(--mm-st-body-font);font-weight:var(--mm-st-body-weight);font-size:var(--mm-st-body,14px);line-height:1.55;color:var(--mm-st-mute)}
+.mm-st__text p{margin:0}
+.mm-st__body .mm-st__link{justify-self:start;letter-spacing:.08em;font-family:var(--mm-st-link-font);font-weight:var(--mm-st-link-weight);font-size:var(--mm-st-link,10px);transition:opacity .2s}
+.mm-st__link:hover{opacity:.55}
+.mm-st__statement{position:relative;padding-block:calc(var(--mm-st-gap) * .9) var(--mm-st-gap)}
+.mm-st__statement--line{border-top:1px solid var(--mm-st-line)}
+.mm-st .mm-st__big{max-width:var(--mm-st-big-w,70%);font-family:var(--mm-st-statement-font);font-weight:var(--mm-st-statement-weight,400);font-synthesis:none;font-size:var(--mm-st-big,48px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.mm-st__spacer{height:var(--mm-st-space,40px)}
+@media(max-width:749px){
+  .mm-st__hero{grid-template-columns:1fr;gap:20px}
+  .mm-st__tagline{justify-self:end}
+  .mm-st .mm-st__display,.mm-st .mm-st__big{max-width:100%}
+  .mm-st__img{aspect-ratio:var(--mm-st-ratio-m,4 / 3)}
+  .mm-st__row{grid-template-columns:1fr;gap:18px}
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "MM · About (studio)",
+  "tag": "div",
+  "class": "mm-st-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Top heading"
+    },
+    {
+      "type": "select",
+      "id": "display_font",
+      "label": "Font",
+      "default": "proxima",
+      "options": [
+        {
+          "value": "proxima",
+          "label": "Proxima Nova"
+        },
+        {
+          "value": "cocogoose",
+          "label": "Cocogoose"
+        },
+        {
+          "value": "heading",
+          "label": "Site heading font"
+        },
+        {
+          "value": "body",
+          "label": "Site body font"
+        },
+        {
+          "value": "system",
+          "label": "Helvetica"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "display_weight",
+      "label": "Weight",
+      "default": "400",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "display_size",
+      "label": "Size",
+      "min": 48,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 128
+    },
+    {
+      "type": "range",
+      "id": "display_size_mobile",
+      "label": "Size on mobile",
+      "min": 32,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "display_width",
+      "label": "Width",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "display_spacing",
+      "label": "Letter spacing",
+      "min": -10,
+      "max": 5,
+      "step": 1,
+      "default": -4,
+      "info": "In hundredths of the size, -4 is tight."
+    },
+    {
+      "type": "range",
+      "id": "display_line_height",
+      "label": "Line height",
+      "min": 80,
+      "max": 130,
+      "step": 2,
+      "default": 92,
+      "info": "92 means 0.92 of the size."
+    },
+    {
+      "type": "header",
+      "content": "Small text on the right"
+    },
+    {
+      "type": "select",
+      "id": "tagline_font",
+      "label": "Font",
+      "default": "proxima",
+      "options": [
+        {
+          "value": "proxima",
+          "label": "Proxima Nova"
+        },
+        {
+          "value": "cocogoose",
+          "label": "Cocogoose"
+        },
+        {
+          "value": "heading",
+          "label": "Site heading font"
+        },
+        {
+          "value": "body",
+          "label": "Site body font"
+        },
+        {
+          "value": "system",
+          "label": "Helvetica"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "tagline_weight",
+      "label": "Weight",
+      "default": "400",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "tagline_size",
+      "label": "Size",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Small labels"
+    },
+    {
+      "type": "select",
+      "id": "label_font",
+      "label": "Font",
+      "default": "proxima",
+      "options": [
+        {
+          "value": "proxima",
+          "label": "Proxima Nova"
+        },
+        {
+          "value": "cocogoose",
+          "label": "Cocogoose"
+        },
+        {
+          "value": "heading",
+          "label": "Site heading font"
+        },
+        {
+          "value": "body",
+          "label": "Site body font"
+        },
+        {
+          "value": "system",
+          "label": "Helvetica"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "label_weight",
+      "label": "Weight",
+      "default": "400",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Size",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Paragraphs"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Font",
+      "default": "proxima",
+      "options": [
+        {
+          "value": "proxima",
+          "label": "Proxima Nova"
+        },
+        {
+          "value": "cocogoose",
+          "label": "Cocogoose"
+        },
+        {
+          "value": "heading",
+          "label": "Site heading font"
+        },
+        {
+          "value": "body",
+          "label": "Site body font"
+        },
+        {
+          "value": "system",
+          "label": "Helvetica"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "body_weight",
+      "label": "Weight",
+      "default": "400",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Links"
+    },
+    {
+      "type": "select",
+      "id": "link_font",
+      "label": "Font",
+      "default": "proxima",
+      "options": [
+        {
+          "value": "proxima",
+          "label": "Proxima Nova"
+        },
+        {
+          "value": "cocogoose",
+          "label": "Cocogoose"
+        },
+        {
+          "value": "heading",
+          "label": "Site heading font"
+        },
+        {
+          "value": "body",
+          "label": "Site body font"
+        },
+        {
+          "value": "system",
+          "label": "Helvetica"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_weight",
+      "label": "Weight",
+      "default": "400",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "link_size",
+      "label": "Size",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Statement"
+    },
+    {
+      "type": "select",
+      "id": "statement_font",
+      "label": "Font",
+      "default": "proxima",
+      "options": [
+        {
+          "value": "proxima",
+          "label": "Proxima Nova"
+        },
+        {
+          "value": "cocogoose",
+          "label": "Cocogoose"
+        },
+        {
+          "value": "heading",
+          "label": "Site heading font"
+        },
+        {
+          "value": "body",
+          "label": "Site body font"
+        },
+        {
+          "value": "system",
+          "label": "Helvetica"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "statement_weight",
+      "label": "Weight",
+      "default": "400",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "statement_size",
+      "label": "Size",
+      "min": 24,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "statement_size_mobile",
+      "label": "Size on mobile",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "statement_width",
+      "label": "Width",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "default": 70,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Spacing and colours"
+    },
+    {
+      "type": "range",
+      "id": "side_padding",
+      "label": "Side padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "row_spacing",
+      "label": "Space between parts",
+      "min": 16,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#F5F4EE"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text colour",
+      "default": "#171514"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hero",
+      "name": "Big heading",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Heading",
+          "default": "We're\nmish-mash."
+        },
+        {
+          "type": "textarea",
+          "id": "tagline",
+          "label": "Small text on the right",
+          "default": "Everyday objects with a little more character."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Wide image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "ratio",
+          "label": "Shape",
+          "default": "3 / 1",
+          "options": [
+            {
+              "value": "4 / 1",
+              "label": "Very wide"
+            },
+            {
+              "value": "3 / 1",
+              "label": "Wide"
+            },
+            {
+              "value": "21 / 9",
+              "label": "Cinema"
+            },
+            {
+              "value": "16 / 9",
+              "label": "Landscape"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "ratio_mobile",
+          "label": "Shape on mobile",
+          "default": "4 / 3",
+          "options": [
+            {
+              "value": "16 / 9",
+              "label": "Landscape"
+            },
+            {
+              "value": "4 / 3",
+              "label": "Classic"
+            },
+            {
+              "value": "1 / 1",
+              "label": "Square"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "full_bleed",
+          "label": "Edge to edge",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        }
+      ]
+    },
+    {
+      "type": "text_row",
+      "name": "Label and text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Left label",
+          "default": "About mish-mash"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>We make everyday objects with a little more character.</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Shop the collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "name": "Statement",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "At mish-mash, design isn't just decoration. It's a reason to smile."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_line",
+          "label": "Line above",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "spacer",
+      "name": "Space",
+      "settings": [
+        {
+          "type": "range",
+          "id": "height",
+          "label": "Height",
+          "min": 8,
+          "max": 200,
+          "step": 8,
+          "unit": "px",
+          "default": 48
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MM · About (studio)",
+      "blocks": [
+        {
+          "type": "hero"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "text_row"
+        },
+        {
+          "type": "statement"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

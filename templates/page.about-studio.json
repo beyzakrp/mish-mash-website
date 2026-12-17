@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "about_studio": {
+      "type": "mm-about-studio",
+      "blocks": {
+        "hero": {
+          "type": "hero",
+          "settings": {
+            "heading": "We're\nmish-mash.",
+            "tagline": "Everyday objects with a little more character."
+          }
+        },
+        "image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/77B0CD5B-CF45-4AF0-BC20-60271A3B9D5D.webp",
+            "ratio": "3 / 1",
+            "ratio_mobile": "4 / 3",
+            "full_bleed": false
+          }
+        },
+        "about": {
+          "type": "text_row",
+          "settings": {
+            "label": "About mish-mash",
+            "text": "<p>We make everyday objects with a little more character. Colourful, a bit unexpected and made to make you smile every time you look at them.</p><p>We asked ourselves one afternoon why everyday objects have to be so serious, and could not stop thinking about it. mish-mash is our answer: objects with a personality, a sense of humour and a job to do. Four characters, the Show-off, the Player, the Trickster and the Helper, and one happy home.</p>",
+            "link_label": "Shop the collection",
+            "link": "shopify://collections/all-product-collection"
+          }
+        },
+        "statement": {
+          "type": "statement",
+          "settings": {
+            "text": "At mish-mash, design isn't just decoration.\nIt's a reason to smile.",
+            "show_line": true
+          }
+        }
+      },
+      "block_order": ["hero", "image", "about", "statement"],
+      "settings": {}
+    }
+  },
+  "order": ["about_studio"]
+}
