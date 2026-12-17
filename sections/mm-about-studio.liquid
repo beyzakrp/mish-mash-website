@@ -3,8 +3,8 @@
     {%- case block.type -%}
       {%- when 'hero' -%}
         <div class="mm-st__hero" style="{%- if block.settings.heading_font != 'section' -%}{%- capture f -%}{% render 'mm-font-stack', key: block.settings.heading_font %}{%- endcapture -%}--mm-st-display-font: {{ f }};{%- endif -%}{%- if block.settings.heading_weight != 'section' -%}--mm-st-display-weight: {{ block.settings.heading_weight }};{%- endif -%}{%- if block.settings.tagline_font != 'section' -%}{%- capture f -%}{% render 'mm-font-stack', key: block.settings.tagline_font %}{%- endcapture -%}--mm-st-tagline-font: {{ f }};{%- endif -%}{%- if block.settings.tagline_weight != 'section' -%}--mm-st-tagline-weight: {{ block.settings.tagline_weight }};{%- endif -%}" {{ block.shopify_attributes }}>
-          {%- if block.settings.heading != blank -%}<h1 class="mm-st__display">{{ block.settings.heading | escape | newline_to_br }}</h1>{%- endif -%}
-          {%- if block.settings.tagline != blank -%}<p class="mm-st__tagline">{{ block.settings.tagline | escape | newline_to_br }}</p>{%- endif -%}
+          {%- if block.settings.heading != blank -%}<h1 class="mm-st__display" style="{% if block.settings.heading_size > 0 %}font-size:{{ block.settings.heading_size }}px;{% endif %}{% if block.settings.heading_size_mobile > 0 %}--x-size-m:{{ block.settings.heading_size_mobile }}px;{% endif %}{% case block.settings.heading_align %}{% when 'left' %}text-align:left;text-align-last:auto;justify-self:start;margin-left:0;margin-right:auto;{% when 'center' %}text-align:center;text-align-last:auto;justify-self:center;margin-left:auto;margin-right:auto;{% when 'right' %}text-align:right;text-align-last:auto;justify-self:end;margin-left:auto;margin-right:0;{% when 'justify' %}text-align:justify;text-align-last:left;{% endcase %}{% if block.settings.heading_width > 0 %}max-width:{{ block.settings.heading_width }}%;{% endif %}">{{ block.settings.heading | escape | newline_to_br }}</h1>{%- endif -%}
+          {%- if block.settings.tagline != blank -%}<p class="mm-st__tagline" style="{% if block.settings.tagline_size > 0 %}font-size:{{ block.settings.tagline_size }}px;{% endif %}{% case block.settings.tagline_align %}{% when 'left' %}text-align:left;text-align-last:auto;justify-self:start;margin-left:0;margin-right:auto;{% when 'center' %}text-align:center;text-align-last:auto;justify-self:center;margin-left:auto;margin-right:auto;{% when 'right' %}text-align:right;text-align-last:auto;justify-self:end;margin-left:auto;margin-right:0;{% when 'justify' %}text-align:justify;text-align-last:left;{% endcase %}{% if block.settings.tagline_width > 0 %}max-width:{{ block.settings.tagline_width }}%;{% endif %}">{{ block.settings.tagline | escape | newline_to_br }}</p>{%- endif -%}
         </div>
 
       {%- when 'image' -%}
@@ -19,18 +19,18 @@
 
       {%- when 'text_row' -%}
         <div class="mm-st__row" style="{%- if block.settings.label_font != 'section' -%}{%- capture f -%}{% render 'mm-font-stack', key: block.settings.label_font %}{%- endcapture -%}--mm-st-label-font: {{ f }};{%- endif -%}{%- if block.settings.label_weight != 'section' -%}--mm-st-label-weight: {{ block.settings.label_weight }};{%- endif -%}{%- if block.settings.text_font != 'section' -%}{%- capture f -%}{% render 'mm-font-stack', key: block.settings.text_font %}{%- endcapture -%}--mm-st-body-font: {{ f }};{%- endif -%}{%- if block.settings.text_weight != 'section' -%}--mm-st-body-weight: {{ block.settings.text_weight }};{%- endif -%}{%- if block.settings.link_font != 'section' -%}{%- capture f -%}{% render 'mm-font-stack', key: block.settings.link_font %}{%- endcapture -%}--mm-st-link-font: {{ f }};{%- endif -%}{%- if block.settings.link_weight != 'section' -%}--mm-st-link-weight: {{ block.settings.link_weight }};{%- endif -%}" {{ block.shopify_attributes }}>
-          <p class="mm-st__small mm-st__label">{{ block.settings.label | escape }}</p>
-          <div class="mm-st__body">
-            {%- if block.settings.text != blank -%}<div class="mm-st__text">{{ block.settings.text }}</div>{%- endif -%}
+          <p class="mm-st__small mm-st__label" style="{% if block.settings.label_size > 0 %}font-size:{{ block.settings.label_size }}px;{% endif %}{% case block.settings.label_align %}{% when 'left' %}text-align:left;text-align-last:auto;justify-self:start;margin-left:0;margin-right:auto;{% when 'center' %}text-align:center;text-align-last:auto;justify-self:center;margin-left:auto;margin-right:auto;{% when 'right' %}text-align:right;text-align-last:auto;justify-self:end;margin-left:auto;margin-right:0;{% when 'justify' %}text-align:justify;text-align-last:left;{% endcase %}">{{ block.settings.label | escape }}</p>
+          <div class="mm-st__body" style="{% case block.settings.text_align %}{% when 'left' %}text-align:left;text-align-last:auto;justify-self:start;margin-left:0;margin-right:auto;--mm-st-link-js:start;{% when 'center' %}text-align:center;text-align-last:auto;justify-self:center;margin-left:auto;margin-right:auto;--mm-st-link-js:center;{% when 'right' %}text-align:right;text-align-last:auto;justify-self:end;margin-left:auto;margin-right:0;--mm-st-link-js:end;{% when 'justify' %}text-align:justify;text-align-last:left;{% endcase %}{% if block.settings.text_width > 0 %}max-width:{{ block.settings.text_width }}%;{% endif %}">
+            {%- if block.settings.text != blank -%}<div class="mm-st__text" style="{% if block.settings.text_size > 0 %}font-size:{{ block.settings.text_size }}px;{% endif %}">{{ block.settings.text }}</div>{%- endif -%}
             {%- if block.settings.link_label != blank -%}
-              <a class="mm-st__small mm-st__link" href="{{ block.settings.link | default: routes.all_products_collection_url }}">( {{ block.settings.link_label | escape }} )</a>
+              <a class="mm-st__small mm-st__link" style="{% if block.settings.link_size > 0 %}font-size:{{ block.settings.link_size }}px;{% endif %}" href="{{ block.settings.link | default: routes.all_products_collection_url }}">( {{ block.settings.link_label | escape }} )</a>
             {%- endif -%}
           </div>
         </div>
 
       {%- when 'statement' -%}
         <div class="mm-st__statement{% if block.settings.show_line %} mm-st__statement--line{% endif %}" style="{%- if block.settings.text_font != 'section' -%}{%- capture f -%}{% render 'mm-font-stack', key: block.settings.text_font %}{%- endcapture -%}--mm-st-statement-font: {{ f }};{%- endif -%}{%- if block.settings.text_weight != 'section' -%}--mm-st-statement-weight: {{ block.settings.text_weight }};{%- endif -%}" {{ block.shopify_attributes }}>
-          <p class="mm-st__big">{{ block.settings.text | escape | newline_to_br }}</p>
+          <p class="mm-st__big" style="{% if block.settings.text_size > 0 %}font-size:{{ block.settings.text_size }}px;{% endif %}{% if block.settings.text_size_mobile > 0 %}--x-size-m:{{ block.settings.text_size_mobile }}px;{% endif %}{% case block.settings.text_align %}{% when 'left' %}text-align:left;text-align-last:auto;justify-self:start;margin-left:0;margin-right:auto;{% when 'center' %}text-align:center;text-align-last:auto;justify-self:center;margin-left:auto;margin-right:auto;{% when 'right' %}text-align:right;text-align-last:auto;justify-self:end;margin-left:auto;margin-right:0;{% when 'justify' %}text-align:justify;text-align-last:left;{% endcase %}{% if block.settings.text_width > 0 %}max-width:{{ block.settings.text_width }}%;{% endif %}">{{ block.settings.text | escape | newline_to_br }}</p>
         </div>
 
       {%- when 'spacer' -%}
@@ -74,7 +74,7 @@
 .mm-st__body{display:grid;gap:28px;align-content:start;max-width:46ch}
 .mm-st__text{display:grid;gap:1.1em;font-family:var(--mm-st-body-font);font-weight:var(--mm-st-body-weight);font-size:var(--mm-st-body,14px);line-height:1.55;color:var(--mm-st-mute)}
 .mm-st__text p{margin:0}
-.mm-st__body .mm-st__link{justify-self:start;letter-spacing:.08em;font-family:var(--mm-st-link-font);font-weight:var(--mm-st-link-weight);font-size:var(--mm-st-link,10px);transition:opacity .2s}
+.mm-st__body .mm-st__link{justify-self:var(--mm-st-link-js,start);letter-spacing:.08em;font-family:var(--mm-st-link-font);font-weight:var(--mm-st-link-weight);font-size:var(--mm-st-link,10px);transition:opacity .2s}
 .mm-st__link:hover{opacity:.55}
 .mm-st__statement{position:relative;padding-block:calc(var(--mm-st-gap) * .9) var(--mm-st-gap)}
 .mm-st__statement--line{border-top:1px solid var(--mm-st-line)}
@@ -94,6 +94,7 @@
 .mm-st a.mm-st__link{font-family:var(--mm-st-link-font);font-weight:var(--mm-st-link-weight)}
 .mm-st h1.mm-st__display{font-family:var(--mm-st-display-font);font-weight:var(--mm-st-display-weight,400)}
 .mm-st p.mm-st__big{font-family:var(--mm-st-statement-font);font-weight:var(--mm-st-statement-weight,400)}
+@media(max-width:749px){.mm-st [style*="--x-size-m"]{font-size:var(--x-size-m)!important}.mm-st :is(.mm-st__display,.mm-st__big,.mm-st__tagline,.mm-st__body)[style*="max-width"]{max-width:100%!important}}
 {% endstylesheet %}
 
 {% schema %}
@@ -706,6 +707,117 @@
         },
         {
           "type": "header",
+          "content": "Size, alignment and width"
+        },
+        {
+          "type": "range",
+          "id": "heading_size",
+          "label": "Heading size",
+          "min": 0,
+          "max": 200,
+          "step": 2,
+          "unit": "px",
+          "default": 0,
+          "info": "0 uses the section setting."
+        },
+        {
+          "type": "range",
+          "id": "heading_size_mobile",
+          "label": "Heading size on mobile",
+          "min": 0,
+          "max": 200,
+          "step": 2,
+          "unit": "px",
+          "default": 0,
+          "info": "0 uses the section setting."
+        },
+        {
+          "type": "select",
+          "id": "heading_align",
+          "label": "Heading alignment",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Default"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "heading_width",
+          "label": "Heading width",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 0,
+          "info": "0 uses the section setting."
+        },
+        {
+          "type": "range",
+          "id": "tagline_size",
+          "label": "Small text size",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 0,
+          "info": "0 uses the section setting."
+        },
+        {
+          "type": "select",
+          "id": "tagline_align",
+          "label": "Small text alignment",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Default"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justified"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "tagline_width",
+          "label": "Small text width",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 0,
+          "info": "0 uses the section setting."
+        },
+        {
+          "type": "header",
           "content": "Fonts"
         },
         {
@@ -949,6 +1061,106 @@
         },
         {
           "type": "header",
+          "content": "Size, alignment and width"
+        },
+        {
+          "type": "range",
+          "id": "label_size",
+          "label": "Label size",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 0,
+          "info": "0 uses the section setting."
+        },
+        {
+          "type": "select",
+          "id": "label_align",
+          "label": "Label alignment",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Default"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "label": "Text size",
+          "min": 0,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "default": 0,
+          "info": "0 uses the section setting."
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Text alignment",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Default"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "justify",
+              "label": "Justified"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "text_width",
+          "label": "Text width",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 0,
+          "info": "0 uses the section setting."
+        },
+        {
+          "type": "range",
+          "id": "link_size",
+          "label": "Link size",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 0,
+          "info": "0 uses the section setting."
+        },
+        {
+          "type": "header",
           "content": "Fonts"
         },
         {
@@ -1184,6 +1396,67 @@
           "id": "show_line",
           "label": "Line above",
           "default": true
+        },
+        {
+          "type": "header",
+          "content": "Size, alignment and width"
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "label": "Text size",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 0,
+          "info": "0 uses the section setting."
+        },
+        {
+          "type": "range",
+          "id": "text_size_mobile",
+          "label": "Text size on mobile",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 0,
+          "info": "0 uses the section setting."
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Text alignment",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Default"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "text_width",
+          "label": "Text width",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 0,
+          "info": "0 uses the section setting."
         },
         {
           "type": "header",
