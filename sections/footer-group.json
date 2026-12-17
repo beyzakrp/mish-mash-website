@@ -11,6 +11,49 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
+    "mm_footer_club": {
+      "type": "mm-footer-club",
+      "blocks": {
+        "link_about": {
+          "type": "link",
+          "settings": {
+            "label": "About us",
+            "url": "/pages/about-us",
+            "new_tab": false
+          }
+        },
+        "link_instagram": {
+          "type": "link",
+          "settings": {
+            "label": "Instagram",
+            "new_tab": true
+          }
+        },
+        "link_help": {
+          "type": "link",
+          "settings": {
+            "label": "Help",
+            "url": "/pages/contact",
+            "new_tab": false
+          }
+        },
+        "link_legal": {
+          "type": "link",
+          "settings": {
+            "label": "Legal",
+            "url": "/policies/privacy-policy",
+            "new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "link_about",
+        "link_instagram",
+        "link_help",
+        "link_legal"
+      ],
+      "settings": {}
+    },
     "mm_footer": {
       "type": "mm-footer",
       "blocks": {
@@ -170,7 +213,8 @@
         "padding_bottom": 0,
         "padding_side": 16,
         "padding_mobile": 48
-      }
+      },
+      "disabled": true
     },
     "section_bfa9EJ": {
       "type": "section",
@@ -719,6 +763,7 @@
     }
   },
   "order": [
+    "mm_footer_club",
     "mm_footer",
     "section_bfa9EJ",
     "footer",

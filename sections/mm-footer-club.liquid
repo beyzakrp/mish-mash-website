@@ -1,0 +1,193 @@
+{%- liquid
+  assign st = section.settings
+  assign year = 'now' | date: '%Y'
+  assign copyright = st.copyright | replace: '[year]', year
+  assign symbol_list = st.symbols | remove: ' ' | split: ','
+-%}
+{%- capture link_font -%}{% render 'mm-font-stack', key: st.link_font %}{%- endcapture -%}
+{%- capture news_font -%}{% render 'mm-font-stack', key: st.news_heading_font %}{%- endcapture -%}
+<footer class="mm-fc" id="mm-{{ section.id }}">
+  <div class="mm-fc__top">
+    <p class="mm-fc__small">{{ copyright | escape }}</p>
+    {%- if st.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+      <ul class="mm-fc__payments" role="list" aria-label="Payment methods">
+        {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+
+  <div class="mm-fc__main">
+    <nav class="mm-fc__nav" aria-label="{{ st.nav_label | escape }}">
+      <ul class="mm-fc__links" role="list">
+        {%- for l in st.menu.links -%}
+          <li><a class="mm-fc__link" href="{{ l.url }}">{{ l.title | escape }}{% if st.link_suffix != blank %}<span class="mm-fc__suffix" aria-hidden="true">{{ st.link_suffix }}</span>{% endif %}</a></li>
+        {%- endfor -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link' and block.settings.label != blank -%}
+            <li {{ block.shopify_attributes }}><a class="mm-fc__link" href="{{ block.settings.url | default: '#' }}"{% if block.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ block.settings.label | escape }}{% if st.link_suffix != blank %}<span class="mm-fc__suffix" aria-hidden="true">{{ st.link_suffix }}</span>{% endif %}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    {%- if st.show_newsletter -%}
+      <div class="mm-fc__news">
+        {%- if st.news_heading != blank -%}<h2 class="mm-fc__news-heading">{{ st.news_heading | escape | newline_to_br }}</h2>{%- endif -%}
+        {%- if st.news_text != blank -%}<p class="mm-fc__news-text">{{ st.news_text | escape | newline_to_br }}</p>{%- endif -%}
+        {%- form 'customer', id: 'mm-fc-signup' -%}
+          <div class="mm-fc__form">
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label for="MMFcEmail-{{ section.id }}" class="mm-fc__sr">{{ 'blocks.email_signup.label' | t }}</label>
+          <input
+            id="MMFcEmail-{{ section.id }}"
+            class="mm-fc__input"
+            type="email"
+            name="contact[email]"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="off"
+            placeholder="{{ st.news_placeholder | escape }}"
+            required
+            {% if form.errors %}aria-invalid="true" aria-describedby="MMFcMessage-{{ section.id }}"{% endif %}
+          >
+          <button type="submit" class="mm-fc__submit" aria-label="{{ st.news_button_label | default: 'Sign up' | escape }}">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 10h13M11 4.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </button>
+          {%- if form.posted_successfully? -%}
+            <p class="mm-fc__message" id="MMFcMessage-{{ section.id }}" role="status">{{ st.news_success | escape }}</p>
+          {%- elsif form.errors -%}
+            <p class="mm-fc__message" id="MMFcMessage-{{ section.id }}" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {%- endif -%}
+          </div>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if st.show_symbols and symbol_list.size > 0 -%}
+    <div class="mm-fc__symbols" aria-hidden="true">
+      <ul class="mm-fc__symbol-row mm-fc__symbol-row--{{ st.symbol_colour }}" role="list" style="--mm-fc-count: {{ symbol_list.size }};">
+        {%- for sym in symbol_list -%}
+          {%- liquid
+            case sym
+              when 'showoff'
+                assign sym_colour = '#71253D'
+              when 'player'
+                assign sym_colour = '#CDC167'
+              when 'trickster'
+                assign sym_colour = '#F0541A'
+              else
+                assign sym_colour = '#B5D4F4'
+            endcase
+          -%}
+          <li style="--mm-symbol-url: url({{ 'mm-symbol-' | append: sym | append: '.svg' | asset_url }}); --mm-fc-char: {{ sym_colour }};"><span class="mm-fc__symbol"></span></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</footer>
+
+{% style %}
+#mm-{{ section.id }}{--mm-fc-bg:{{ st.background }};--mm-fc-ink:{{ st.text_color }};--mm-fc-side:{{ st.padding_side }}px;--mm-fc-sym:{{ st.symbol_custom_colour }};--mm-fc-gap:{{ st.symbol_gap }}px;--mm-fc-show:{{ 100 | minus: st.crop | divided_by: 100.0 }};--mm-fc-link-font:{{ link_font }};--mm-fc-link-size:{{ st.link_size }}px;--mm-fc-link-weight:{{ st.link_weight }};--mm-fc-link-case:{% if st.link_uppercase %}uppercase{% else %}none{% endif %};--mm-fc-news-font:{{ news_font }};--mm-fc-news-size:{{ st.news_heading_size }}px;--mm-fc-news-weight:{{ st.news_heading_weight }};--mm-fc-news-w:{{ st.news_width }}px;padding-top:{{ st.padding_top }}px;--mm-fc-space:{{ st.symbols_space }}px}
+@media(max-width:749px){#mm-{{ section.id }}{--mm-fc-link-size:{{ st.link_size | times: 0.8 | round }}px;--mm-fc-side:{{ st.padding_side | at_most: 16 }}px}}
+{% endstyle %}
+
+{% stylesheet %}
+.mm-fc{padding-inline:var(--mm-fc-side,16px);background:var(--mm-fc-bg);color:var(--mm-fc-ink);font-family:var(--font-body--family);overflow:hidden}
+.mm-fc *{box-sizing:border-box}
+.mm-fc :is(h2,p,ul){margin:0}
+.mm-fc a{color:inherit;text-decoration:none}
+.mm-fc__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mm-fc__small{font-size:10px;line-height:1.4;letter-spacing:.02em;opacity:.75}
+.mm-fc__top,.mm-fc__main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.mm-fc__top{align-items:start;padding-bottom:6px}
+.mm-fc__payments{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;padding:0;list-style:none}
+.mm-fc__payments svg{display:block;width:30px;height:auto}
+.mm-fc__links{display:grid;gap:0;padding:0;list-style:none}
+.mm-fc .mm-fc__link{display:inline-flex;align-items:center;gap:.35em;font-family:var(--mm-fc-link-font);font-size:var(--mm-fc-link-size,18px);font-weight:var(--mm-fc-link-weight,400);line-height:1.08;letter-spacing:.01em;text-transform:var(--mm-fc-link-case,uppercase);font-synthesis:none;transition:opacity .2s}
+.mm-fc__suffix{display:inline-block;font-family:var(--font-body--family);font-weight:700;transition:translate .25s}
+.mm-fc__link:hover .mm-fc__suffix{translate:4px 0}
+.mm-fc__links:has(.mm-fc__link:hover) .mm-fc__link:not(:hover){opacity:.5}
+.mm-fc__news{display:grid;gap:4px;max-width:var(--mm-fc-news-w,340px);align-content:start}
+.mm-fc .mm-fc__news-heading{font-family:var(--mm-fc-news-font);font-size:var(--mm-fc-news-size,18px);font-weight:var(--mm-fc-news-weight,400);line-height:1.1;letter-spacing:.01em;text-transform:uppercase;font-synthesis:none}
+.mm-fc__news-text{font-size:11px;line-height:1.35;opacity:.85}
+.mm-fc__form{position:relative;display:flex;flex-wrap:wrap;margin-top:14px;border-bottom:1px solid color-mix(in srgb,var(--mm-fc-ink) 35%,transparent)}
+.mm-fc__input{flex:1;min-width:0;height:30px;padding:0 28px 0 0;border:0;background:transparent;color:inherit;font:inherit;font-size:11px;outline:none}
+.mm-fc__input::placeholder{color:inherit;opacity:.55}
+.mm-fc__submit{position:absolute;right:0;top:0;display:grid;place-items:center;width:28px;height:30px;padding:0;border:0;background:none;color:inherit;cursor:pointer;transition:translate .25s}
+.mm-fc__submit:hover{translate:3px 0}
+.mm-fc__form:focus-within{border-bottom-color:currentColor}
+.mm-fc__message{flex-basis:100%;padding:6px 0;font-size:11px}
+.mm-fc__symbols{container-type:inline-size;margin-top:var(--mm-fc-space,32px)}
+.mm-fc__symbol-row{--g:min(var(--mm-fc-gap,24px),3cqw);--s:calc((100cqw - var(--g) * (var(--mm-fc-count,4) - 1)) / var(--mm-fc-count,4));display:grid;grid-template-columns:repeat(var(--mm-fc-count,4),var(--s));gap:var(--g);height:calc(var(--s) * var(--mm-fc-show,.6));padding:0;list-style:none;overflow:hidden}
+.mm-fc__symbol-row li{width:var(--s);height:var(--s)}
+.mm-fc__symbol{display:block;width:100%;height:100%;background-color:var(--mm-fc-ink);-webkit-mask:var(--mm-symbol-url) center/contain no-repeat;mask:var(--mm-symbol-url) center/contain no-repeat;transition:background-color .35s}
+.mm-fc__symbol-row--custom .mm-fc__symbol{background-color:var(--mm-fc-sym)}
+.mm-fc__symbol-row--character .mm-fc__symbol{background-color:var(--mm-fc-char)}
+.mm-fc__symbol-row--hover li:hover .mm-fc__symbol{background-color:var(--mm-fc-char)}
+@media(max-width:749px){
+  .mm-fc__top{grid-template-columns:1fr;gap:10px}
+  .mm-fc__payments{justify-content:flex-start;order:-1}
+  .mm-fc__main{grid-template-columns:1fr;gap:32px;padding-top:16px}
+}
+@media(prefers-reduced-motion:reduce){.mm-fc__suffix,.mm-fc__submit,.mm-fc__symbol{transition:none}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "MM · Footer (club)",
+  "tag": "div",
+  "class": "mm-fc-section",
+  "enabled_on": { "groups": ["footer"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "header", "content": "Top" },
+    { "type": "text", "id": "copyright", "label": "Copyright", "default": "© [year] mish-mash", "info": "[year] shows the current year." },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "header", "content": "Links" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Its links show first. Add Link blocks for more, for example Instagram." },
+    { "type": "text", "id": "link_suffix", "label": "Sign after links", "default": "→", "info": "Leave empty for none." },
+    { "type": "select", "id": "link_font", "label": "Font", "default": "cocogoose", "options": [ { "value": "proxima", "label": "Proxima Nova" }, { "value": "cocogoose", "label": "Cocogoose" }, { "value": "heading", "label": "Site heading font" }, { "value": "body", "label": "Site body font" }, { "value": "system", "label": "Helvetica" }, { "value": "mono", "label": "Monospace" } ] },
+    { "type": "select", "id": "link_weight", "label": "Weight", "default": "400", "options": [ { "value": "400", "label": "Regular" }, { "value": "600", "label": "Semibold" }, { "value": "700", "label": "Bold" }, { "value": "800", "label": "Extra bold" } ] },
+    { "type": "range", "id": "link_size", "label": "Size", "min": 12, "max": 48, "step": 1, "unit": "px", "default": 18 },
+    { "type": "checkbox", "id": "link_uppercase", "label": "Capital letters", "default": true },
+    { "type": "text", "id": "nav_label", "label": "Name for screen readers", "default": "Footer" },
+    { "type": "header", "content": "Newsletter" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter", "default": true },
+    { "type": "textarea", "id": "news_heading", "label": "Heading", "default": "Join the club. Enjoy 10% off." },
+    { "type": "textarea", "id": "news_text", "label": "Text", "default": "Be the first to discover new objects, fresh ideas and exclusive offers. Stay as long as you like." },
+    { "type": "text", "id": "news_placeholder", "label": "Email placeholder", "default": "Email address" },
+    { "type": "text", "id": "news_button_label", "label": "Button name for screen readers", "default": "Sign up" },
+    { "type": "text", "id": "news_success", "label": "Thank you message", "default": "Thanks for joining the club!" },
+    { "type": "select", "id": "news_heading_font", "label": "Heading font", "default": "cocogoose", "options": [ { "value": "proxima", "label": "Proxima Nova" }, { "value": "cocogoose", "label": "Cocogoose" }, { "value": "heading", "label": "Site heading font" }, { "value": "body", "label": "Site body font" }, { "value": "system", "label": "Helvetica" }, { "value": "mono", "label": "Monospace" } ] },
+    { "type": "select", "id": "news_heading_weight", "label": "Heading weight", "default": "400", "options": [ { "value": "400", "label": "Regular" }, { "value": "600", "label": "Semibold" }, { "value": "700", "label": "Bold" }, { "value": "800", "label": "Extra bold" } ] },
+    { "type": "range", "id": "news_heading_size", "label": "Heading size", "min": 12, "max": 48, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "news_width", "label": "Width", "min": 200, "max": 700, "step": 10, "unit": "px", "default": 340 },
+    { "type": "header", "content": "Symbols" },
+    { "type": "checkbox", "id": "show_symbols", "label": "Show big symbols", "default": true },
+    { "type": "text", "id": "symbols", "label": "Symbols and order", "default": "showoff, player, trickster, helper", "info": "Use showoff, player, trickster and helper, separated by commas." },
+    { "type": "select", "id": "symbol_colour", "label": "Colour", "default": "ink", "options": [ { "value": "ink", "label": "Text colour" }, { "value": "character", "label": "Character colours" }, { "value": "hover", "label": "Text colour, character colour on hover" }, { "value": "custom", "label": "Custom colour" } ] },
+    { "type": "color", "id": "symbol_custom_colour", "label": "Custom colour", "default": "#171514" },
+    { "type": "range", "id": "crop", "label": "Cut at the bottom", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 40 },
+    { "type": "range", "id": "symbol_gap", "label": "Space between symbols", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "symbols_space", "label": "Space above symbols", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 32 },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#DEDDD6" },
+    { "type": "color", "id": "text_color", "label": "Text colour", "default": "#171514" },
+    { "type": "range", "id": "padding_side", "label": "Side padding", "min": 0, "max": 64, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 16 }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Instagram" },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "checkbox", "id": "new_tab", "label": "Open in a new tab", "default": true }
+      ]
+    }
+  ],
+  "presets": [ { "name": "MM · Footer (club)" } ]
+}
+{% endschema %}
