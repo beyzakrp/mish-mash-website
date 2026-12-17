@@ -9,14 +9,344 @@
  */
 {
   "sections": {
+    "mm_about_studio_Qqax6V": {
+      "type": "mm-about-studio",
+      "blocks": {
+        "hero_4dpFqj": {
+          "type": "hero",
+          "settings": {
+            "heading": "We're\nmish-mash.",
+            "tagline": ""
+          }
+        },
+        "image_cgJXpC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_4743.jpg",
+            "ratio": "21 / 9",
+            "ratio_mobile": "4 / 3",
+            "full_bleed": false,
+            "caption": ""
+          }
+        },
+        "text_row_BWMMkB": {
+          "type": "text_row",
+          "settings": {
+            "label": "About mish-mash",
+            "text": "<p>Mish Mash is the result of three friends with different perspectives, an entrepreneurial spirit, and a shared fascination with the unexpected. What began as a simple exchange of ideas evolved into a creative venture shaped by curiosity, individuality, and an appreciation for the extraordinary within the ordinary.</p><p>At the heart of Mish Mash lies a fascination with contrasts. We are drawn to the balance between simplicity and expression, sophistication and playfulness, the familiar and the unexpected. Our approach is guided by the belief that good design should feel as effortless as it is intentional, bringing character to everyday life without demanding attention. We find inspiration in the overlooked, the unconventional, and the small details that make something feel distinctly personal. Rather than following a predetermined path, we embrace the freedom to explore, experiment, and bring seemingly unrelated ideas together. After all, the most interesting combinations are often the ones that were never meant to match.</p><p>Mish Mash is a reflection of this philosophy: an ever-evolving creative world with its own sense of character, curiosity, and quiet confidence. We take what we do seriously, but never lose sight of the joy in doing it. For us, the beauty lies not in fitting in, but in finding harmony in the unexpected.</p>",
+            "link_label": "Shop the collection",
+            "link": ""
+          }
+        },
+        "statement_amURgH": {
+          "type": "statement",
+          "settings": {
+            "text": "A little less ordinary.",
+            "show_line": true
+          }
+        }
+      },
+      "block_order": [
+        "hero_4dpFqj",
+        "image_cgJXpC",
+        "text_row_BWMMkB",
+        "statement_amURgH"
+      ],
+      "name": "MM · About (studio)",
+      "settings": {
+        "display_font": "proxima",
+        "display_weight": "400",
+        "display_size": 128,
+        "display_size_mobile": 60,
+        "display_width": 100,
+        "display_spacing": -4,
+        "display_line_height": 92,
+        "tagline_font": "proxima",
+        "tagline_weight": "400",
+        "tagline_size": 10,
+        "label_font": "proxima",
+        "label_weight": "400",
+        "label_size": 10,
+        "body_font": "proxima",
+        "body_weight": "400",
+        "body_size": 14,
+        "link_font": "proxima",
+        "link_weight": "400",
+        "link_size": 10,
+        "statement_font": "proxima",
+        "statement_weight": "400",
+        "statement_size": 52,
+        "statement_size_mobile": 30,
+        "statement_width": 70,
+        "side_padding": 16,
+        "row_spacing": 64,
+        "padding_top": 48,
+        "padding_bottom": 64,
+        "background": "#F5F4EE",
+        "text_color": "#171514"
+      }
+    },
+    "about_editorial": {
+      "type": "mm-about-editorial",
+      "blocks": {
+        "statement": {
+          "type": "statement",
+          "settings": {
+            "eyebrow": "About mish-mash",
+            "show_symbols": true,
+            "heading": "Serious about design.\nPlayful by nature.",
+            "text": "We make everyday objects with a little more character. Colourful, a bit unexpected and made to make you smile every time you look at them."
+          }
+        },
+        "image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/77B0CD5B-CF45-4AF0-BC20-60271A3B9D5D.webp",
+            "ratio": "16 / 9",
+            "caption": ""
+          }
+        },
+        "story": {
+          "type": "text",
+          "settings": {
+            "label": "How it started",
+            "heading": "Why are everyday\nobjects so serious?",
+            "text": "We asked ourselves that question one afternoon and could not stop thinking about it. mish-mash is our answer: objects with a personality, a sense of humour and a job to do.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "values": {
+          "type": "group",
+          "settings": {
+            "label": "What we believe",
+            "heading": "Small objects,\nbig ideas.",
+            "text": ""
+          }
+        },
+        "value_1": {
+          "type": "item",
+          "settings": {
+            "meta": "",
+            "character": "auto",
+            "title": "Made to be noticed",
+            "text": "Bold shapes and honest colours. Objects that hold their own in any room.",
+            "link": ""
+          }
+        },
+        "value_2": {
+          "type": "item",
+          "settings": {
+            "meta": "",
+            "character": "auto",
+            "title": "Made to be played with",
+            "text": "Swap, stack, combine. Your home should be allowed to change its mind.",
+            "link": ""
+          }
+        },
+        "value_3": {
+          "type": "item",
+          "settings": {
+            "meta": "",
+            "character": "auto",
+            "title": "A little unexpected",
+            "text": "A twist in every piece, so even the everyday feels new.",
+            "link": ""
+          }
+        },
+        "value_4": {
+          "type": "item",
+          "settings": {
+            "meta": "",
+            "character": "auto",
+            "title": "Useful, always",
+            "text": "Good looks are nice. Good looks that work every day are better.",
+            "link": ""
+          }
+        },
+        "numbers": {
+          "type": "stats",
+          "settings": {
+            "label": "mish-mash in numbers",
+            "lines": "4 | characters with very different personalities\n5 | everyday objects, reimagined\n100% | designed in Istanbul\n1000+ | happy homes and counting"
+          }
+        },
+        "timeline": {
+          "type": "group",
+          "settings": {
+            "label": "Our story",
+            "heading": "How it all\nmish-mashed.",
+            "text": ""
+          }
+        },
+        "step_1": {
+          "type": "item",
+          "settings": {
+            "meta": "The idea",
+            "character": "auto",
+            "title": "A vase with an attitude",
+            "text": "It started with one question: why do everyday objects have to be so serious?",
+            "link": ""
+          }
+        },
+        "step_2": {
+          "type": "item",
+          "settings": {
+            "meta": "The characters",
+            "character": "auto",
+            "title": "Four personalities are born",
+            "text": "The Show-off, the Player, the Trickster and the Helper. Every object found its own.",
+            "link": ""
+          }
+        },
+        "step_3": {
+          "type": "item",
+          "settings": {
+            "meta": "The studio",
+            "character": "auto",
+            "title": "Prototypes everywhere",
+            "text": "Hundreds of sketches, many colour tests and a few happy accidents.",
+            "link": ""
+          }
+        },
+        "step_4": {
+          "type": "item",
+          "settings": {
+            "meta": "Today",
+            "character": "auto",
+            "title": "Hello, your home",
+            "text": "mish-mash objects are finding their way into happy homes.",
+            "link": ""
+          }
+        },
+        "characters": {
+          "type": "group",
+          "settings": {
+            "label": "The characters",
+            "heading": "Four personalities.\nOne happy home.",
+            "text": ""
+          }
+        },
+        "character_1": {
+          "type": "item",
+          "settings": {
+            "meta": "",
+            "character": "auto",
+            "title": "The Show-off",
+            "text": "Just looks good.",
+            "link": ""
+          }
+        },
+        "character_2": {
+          "type": "item",
+          "settings": {
+            "meta": "",
+            "character": "auto",
+            "title": "The Player",
+            "text": "Touch. Play. Combine.",
+            "link": ""
+          }
+        },
+        "character_3": {
+          "type": "item",
+          "settings": {
+            "meta": "",
+            "character": "auto",
+            "title": "The Trickster",
+            "text": "Small surprise. Big joy.",
+            "link": ""
+          }
+        },
+        "character_4": {
+          "type": "item",
+          "settings": {
+            "meta": "",
+            "character": "auto",
+            "title": "The Helper",
+            "text": "Looks good. Works too.",
+            "link": ""
+          }
+        },
+        "closing": {
+          "type": "cta",
+          "settings": {
+            "label": "Your turn",
+            "band": "helper",
+            "heading": "Find the character\nthat feels like home.",
+            "text": "Four personalities, five objects and endless ways to mix them.",
+            "link_label": "Shop the collection",
+            "link": "",
+            "link2_label": "Take the character quiz",
+            "link2": ""
+          }
+        }
+      },
+      "block_order": [
+        "statement",
+        "image",
+        "story",
+        "values",
+        "value_1",
+        "value_2",
+        "value_3",
+        "value_4",
+        "numbers",
+        "timeline",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "characters",
+        "character_1",
+        "character_2",
+        "character_3",
+        "character_4",
+        "closing"
+      ],
+      "disabled": true,
+      "settings": {
+        "display_font": "theme",
+        "heading_font": "theme",
+        "colour_accents": true,
+        "list_symbols": true,
+        "symbol_size": 14,
+        "coloured_numbers": true,
+        "link_line": "ink",
+        "background": "#faf9f5",
+        "text_color": "#171514",
+        "display_size": 56,
+        "display_size_mobile": 36,
+        "heading_size": 28,
+        "side_padding": 64,
+        "side_padding_mobile": 20,
+        "row_spacing": 56,
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
     "about_hero": {
       "type": "mm-about-hero",
+      "disabled": true,
       "settings": {
         "eyebrow": "About mish-mash",
         "heading": "<p>Serious about design. <strong>Playful</strong> by nature.</p>",
         "text": "<p>We make everyday objects with a little more character. Colourful, a bit unexpected and made to make you smile every time you look at them.</p>",
         "button_label": "Meet the objects",
         "button_link": "",
+        "button_background": "{{ settings.color_palette.color3 }}",
+        "button_text": "{{ settings.color_palette.foreground }}",
+        "button_border": "{{ settings.color_palette.foreground }}",
+        "button_hover_background": "{{ settings.color_palette.color1 }}",
+        "button_hover_text": "#ffffff",
+        "button_hover_border": "#ffffff",
+        "button_border_width": 3,
+        "button_radius": 40,
+        "button_padding_y": 17,
+        "button_padding_x": 42,
+        "button_min_width": 0,
+        "button_font_size": 15,
+        "button_letter_spacing": 8,
+        "button_uppercase": true,
         "alignment": "left",
         "show_symbols": false,
         "symbol_size": 88,
@@ -31,23 +361,8 @@
         "padding_bottom": 40,
         "padding_mobile": 45,
         "heading_size": 48,
-        "heading_mobile": 32,
-        "button_background": "{{ settings.color_palette.color3 }}",
-        "button_text": "{{ settings.color_palette.foreground }}",
-        "button_border": "{{ settings.color_palette.foreground }}",
-        "button_hover_background": "{{ settings.color_palette.color1 }}",
-        "button_hover_text": "#FFFFFF",
-        "button_hover_border": "#FFFFFF",
-        "button_border_width": 3,
-        "button_radius": 40,
-        "button_padding_y": 17,
-        "button_padding_x": 42,
-        "button_min_width": 0,
-        "button_font_size": 15,
-        "button_letter_spacing": 8,
-        "button_uppercase": true
-      },
-      "disabled": true
+        "heading_mobile": 32
+      }
     },
     "about_ticker": {
       "type": "mm-ticker",
@@ -175,6 +490,7 @@
         "word_7",
         "symbol_7"
       ],
+      "disabled": true,
       "settings": {
         "edge_fade": true,
         "edge_fade_width": 15,
@@ -184,11 +500,11 @@
         "font_size": 24,
         "duration": 50,
         "direction": "left"
-      },
-      "disabled": true
+      }
     },
     "about_story": {
       "type": "mm-story",
+      "disabled": true,
       "settings": {
         "eyebrow": "How it started",
         "heading": "Why are everyday\nobjects so serious?",
@@ -222,8 +538,7 @@
         "heading_font": "theme",
         "heading_size": 28,
         "heading_mobile": 24
-      },
-      "disabled": true
+      }
     },
     "about_values": {
       "type": "mm-about-values",
@@ -271,6 +586,7 @@
         "value_3",
         "value_4"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "What we believe",
         "heading": "Small objects,\nbig ideas.",
@@ -289,8 +605,7 @@
         "padding_top": 60,
         "padding_bottom": 60,
         "padding_mobile": 45
-      },
-      "disabled": true
+      }
     },
     "about_numbers": {
       "type": "mm-about-stats",
@@ -338,6 +653,7 @@
         "stat_3",
         "stat_4"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "mish-mash in numbers",
         "heading": "A small studio\nwith big plans.",
@@ -352,8 +668,7 @@
         "padding_top": 60,
         "padding_bottom": 60,
         "padding_mobile": 45
-      },
-      "disabled": true
+      }
     },
     "about_timeline": {
       "type": "mm-about-timeline",
@@ -401,6 +716,7 @@
         "step_3",
         "step_4"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Our story",
         "heading": "How it all\nmish-mashed.",
@@ -415,8 +731,7 @@
         "padding_top": 60,
         "padding_bottom": 60,
         "padding_mobile": 45
-      },
-      "disabled": true
+      }
     },
     "about_characters": {
       "type": "mm-personalities",
@@ -480,6 +795,7 @@
         "trickster",
         "helper"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Four personalities.\nOne happy home.",
         "intro": "Which one feels like you?",
@@ -492,8 +808,7 @@
         "heading_font": "theme",
         "heading_size": 28,
         "heading_mobile": 24
-      },
-      "disabled": true
+      }
     },
     "about_team": {
       "type": "mm-about-team",
@@ -615,6 +930,7 @@
         "review_3",
         "review_4"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Happy homes",
         "heading": "Little objects,\nbig smiles.",
@@ -641,11 +957,11 @@
         "padding_top": 60,
         "padding_bottom": 60,
         "padding_mobile": 45
-      },
-      "disabled": true
+      }
     },
     "about_closing": {
       "type": "mm-about-cta",
+      "disabled": true,
       "settings": {
         "eyebrow": "Your turn",
         "heading": "Find the character\nthat feels like home.",
@@ -671,8 +987,7 @@
         "padding_top": 60,
         "padding_bottom": 60,
         "padding_mobile": 45
-      },
-      "disabled": true
+      }
     },
     "main": {
       "type": "main-page",
@@ -723,225 +1038,10 @@
         "padding-block-start": 40,
         "padding-block-end": 80
       }
-    },
-    "about_editorial": {
-      "type": "mm-about-editorial",
-      "blocks": {
-        "statement": {
-          "type": "statement",
-          "settings": {
-            "eyebrow": "About mish-mash",
-            "heading": "Serious about design.\nPlayful by nature.",
-            "text": "We make everyday objects with a little more character. Colourful, a bit unexpected and made to make you smile every time you look at them."
-          }
-        },
-        "image": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/77B0CD5B-CF45-4AF0-BC20-60271A3B9D5D.webp",
-            "ratio": "16 / 9",
-            "caption": ""
-          }
-        },
-        "story": {
-          "type": "text",
-          "settings": {
-            "label": "How it started",
-            "heading": "Why are everyday\nobjects so serious?",
-            "text": "We asked ourselves that question one afternoon and could not stop thinking about it. mish-mash is our answer: objects with a personality, a sense of humour and a job to do.",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "values": {
-          "type": "group",
-          "settings": {
-            "label": "What we believe",
-            "heading": "Small objects,\nbig ideas.",
-            "text": ""
-          }
-        },
-        "value_1": {
-          "type": "item",
-          "settings": {
-            "meta": "",
-            "title": "Made to be noticed",
-            "text": "Bold shapes and honest colours. Objects that hold their own in any room.",
-            "link": ""
-          }
-        },
-        "value_2": {
-          "type": "item",
-          "settings": {
-            "meta": "",
-            "title": "Made to be played with",
-            "text": "Swap, stack, combine. Your home should be allowed to change its mind.",
-            "link": ""
-          }
-        },
-        "value_3": {
-          "type": "item",
-          "settings": {
-            "meta": "",
-            "title": "A little unexpected",
-            "text": "A twist in every piece, so even the everyday feels new.",
-            "link": ""
-          }
-        },
-        "value_4": {
-          "type": "item",
-          "settings": {
-            "meta": "",
-            "title": "Useful, always",
-            "text": "Good looks are nice. Good looks that work every day are better.",
-            "link": ""
-          }
-        },
-        "numbers": {
-          "type": "stats",
-          "settings": {
-            "label": "mish-mash in numbers",
-            "lines": "4 | characters with very different personalities\n5 | everyday objects, reimagined\n100% | designed in Istanbul\n1000+ | happy homes and counting"
-          }
-        },
-        "timeline": {
-          "type": "group",
-          "settings": {
-            "label": "Our story",
-            "heading": "How it all\nmish-mashed.",
-            "text": ""
-          }
-        },
-        "step_1": {
-          "type": "item",
-          "settings": {
-            "meta": "The idea",
-            "title": "A vase with an attitude",
-            "text": "It started with one question: why do everyday objects have to be so serious?",
-            "link": ""
-          }
-        },
-        "step_2": {
-          "type": "item",
-          "settings": {
-            "meta": "The characters",
-            "title": "Four personalities are born",
-            "text": "The Show-off, the Player, the Trickster and the Helper. Every object found its own.",
-            "link": ""
-          }
-        },
-        "step_3": {
-          "type": "item",
-          "settings": {
-            "meta": "The studio",
-            "title": "Prototypes everywhere",
-            "text": "Hundreds of sketches, many colour tests and a few happy accidents.",
-            "link": ""
-          }
-        },
-        "step_4": {
-          "type": "item",
-          "settings": {
-            "meta": "Today",
-            "title": "Hello, your home",
-            "text": "mish-mash objects are finding their way into happy homes.",
-            "link": ""
-          }
-        },
-        "characters": {
-          "type": "group",
-          "settings": {
-            "label": "The characters",
-            "heading": "Four personalities.\nOne happy home.",
-            "text": ""
-          }
-        },
-        "character_1": {
-          "type": "item",
-          "settings": {
-            "meta": "",
-            "title": "The Show-off",
-            "text": "Just looks good.",
-            "link": ""
-          }
-        },
-        "character_2": {
-          "type": "item",
-          "settings": {
-            "meta": "",
-            "title": "The Player",
-            "text": "Touch. Play. Combine.",
-            "link": ""
-          }
-        },
-        "character_3": {
-          "type": "item",
-          "settings": {
-            "meta": "",
-            "title": "The Trickster",
-            "text": "Small surprise. Big joy.",
-            "link": ""
-          }
-        },
-        "character_4": {
-          "type": "item",
-          "settings": {
-            "meta": "",
-            "title": "The Helper",
-            "text": "Looks good. Works too.",
-            "link": ""
-          }
-        },
-        "closing": {
-          "type": "cta",
-          "settings": {
-            "label": "Your turn",
-            "heading": "Find the character\nthat feels like home.",
-            "text": "Four personalities, five objects and endless ways to mix them.",
-            "link_label": "Shop the collection",
-            "link": "",
-            "link2_label": "Take the character quiz",
-            "link2": ""
-          }
-        }
-      },
-      "block_order": [
-        "statement",
-        "image",
-        "story",
-        "values",
-        "value_1",
-        "value_2",
-        "value_3",
-        "value_4",
-        "numbers",
-        "timeline",
-        "step_1",
-        "step_2",
-        "step_3",
-        "step_4",
-        "characters",
-        "character_1",
-        "character_2",
-        "character_3",
-        "character_4",
-        "closing"
-      ],
-      "settings": {
-        "background": "#faf9f5",
-        "text_color": "#171514",
-        "display_size": 56,
-        "display_size_mobile": 36,
-        "heading_size": 28,
-        "side_padding": 64,
-        "side_padding_mobile": 20,
-        "row_spacing": 56,
-        "padding_top": 96,
-        "padding_bottom": 96
-      }
     }
   },
   "order": [
+    "mm_about_studio_Qqax6V",
     "about_editorial",
     "about_hero",
     "about_ticker",
