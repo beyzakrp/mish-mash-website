@@ -16,7 +16,11 @@
           "type": "hero",
           "settings": {
             "heading": "We're\nmish-mash.",
-            "tagline": ""
+            "tagline": "",
+            "heading_font": "proxima",
+            "heading_weight": "600",
+            "tagline_font": "section",
+            "tagline_weight": "section"
           }
         },
         "image_cgJXpC": {
@@ -35,14 +39,22 @@
             "label": "About mish-mash",
             "text": "<p>Mish Mash is the result of three friends with different perspectives, an entrepreneurial spirit, and a shared fascination with the unexpected. What began as a simple exchange of ideas evolved into a creative venture shaped by curiosity, individuality, and an appreciation for the extraordinary within the ordinary.</p><p>At the heart of Mish Mash lies a fascination with contrasts. We are drawn to the balance between simplicity and expression, sophistication and playfulness, the familiar and the unexpected. Our approach is guided by the belief that good design should feel as effortless as it is intentional, bringing character to everyday life without demanding attention. We find inspiration in the overlooked, the unconventional, and the small details that make something feel distinctly personal. Rather than following a predetermined path, we embrace the freedom to explore, experiment, and bring seemingly unrelated ideas together. After all, the most interesting combinations are often the ones that were never meant to match.</p><p>Mish Mash is a reflection of this philosophy: an ever-evolving creative world with its own sense of character, curiosity, and quiet confidence. We take what we do seriously, but never lose sight of the joy in doing it. For us, the beauty lies not in fitting in, but in finding harmony in the unexpected.</p>",
             "link_label": "Shop the collection",
-            "link": ""
+            "link": "",
+            "label_font": "proxima",
+            "label_weight": "500",
+            "text_font": "proxima",
+            "text_weight": "500",
+            "link_font": "section",
+            "link_weight": "section"
           }
         },
         "statement_amURgH": {
           "type": "statement",
           "settings": {
             "text": "A little less ordinary.",
-            "show_line": true
+            "show_line": true,
+            "text_font": "cocogoose",
+            "text_weight": "section"
           }
         }
       },
@@ -82,7 +94,7 @@
         "row_spacing": 64,
         "padding_top": 48,
         "padding_bottom": 64,
-        "background": "#F5F4EE",
+        "background": "#f5f4ee",
         "text_color": "#171514"
       }
     },
